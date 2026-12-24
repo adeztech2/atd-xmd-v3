@@ -137,6 +137,16 @@ async function run() {
   assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(tmpAuth, 'creds.json'), 'utf8')), fakeCreds);
   console.log(`✅ session IDs: long ${longId.slice(0, 12)}... and short ${shortId}`);
 
+  // Keep-alive server: /health responds with bot status
+  process.env.PORT = '0';
+  const { startKeepAlive } = require('./lib/keepalive');
+  const server = startKeepAlive();
+  await new Promise((resolve) => server.on('listening', resolve));
+  const health = await (await fetch(`http://127.0.0.1:${server.address().port}/health`)).json();
+  assert(health.ok && health.bot.includes('A.T.D XMD'), 'keep-alive /health');
+  await new Promise((resolve) => server.close(resolve));
+  console.log('✅ keep-alive server /health');
+
   console.log('\nAll offline tests passed ✅');
 }
 

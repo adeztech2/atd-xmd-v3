@@ -12,6 +12,7 @@ const store = require('./lib/store');
 const { loadPlugins, parseCommand } = require('./lib/plugins');
 const { getInteractiveId } = require('./lib/interactive');
 const { loadSessionFromEnv } = require('./lib/session');
+const { startKeepAlive } = require('./lib/keepalive');
 
 const plugins = loadPlugins();
 console.log(`Loaded ${plugins.size} commands`);
@@ -175,6 +176,10 @@ async function startBot() {
     }
   });
 }
+
+// Keep-alive web server for Render/Heroku/Railway/etc: binds PORT,
+// answers /health, and self-pings so free tiers stay awake longer.
+startKeepAlive();
 
 // Accept a long session ID (ADEZ~...) or a short one (ADEZ-XXXX)
 // from the pair website, then start. Without SESSION_ID, the bot

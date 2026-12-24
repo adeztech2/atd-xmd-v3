@@ -119,3 +119,45 @@ SESSION_SECRET=choose-a-long-secret
 > ⚠️ A session ID is a full WhatsApp login. Never share it, never
 > commit it to GitHub, and only use it in your own deployment.
 > `auth_info/` and `.env` are gitignored.
+
+## Deploy anywhere (Render, Heroku, Railway, Docker, VPS)
+
+The bot includes a **keep-alive server**: it listens on `PORT`,
+answers `GET /health`, and self-pings its public URL every
+10 minutes so free tiers stay awake longer. Set `KEEP_ALIVE_URL`
+to your app URL (on Render it is automatic via
+`RENDER_EXTERNAL_URL`). For true 24/7 on a free tier, also ping
+`https://your-app/health` from an external monitor like UptimeRobot.
+
+First get a session ID from the pair website, then set it as
+`SESSION_ID` in your host's environment variables.
+
+### Render
+New > Blueprint > select this repo (`render.yaml` is included),
+or New > Web Service with build `npm install`, start `npm start`.
+Set `SESSION_ID` in Environment.
+
+### Heroku
+```bash
+heroku create atd-xmd-v3
+heroku config:set SESSION_ID=ADEZ~....
+heroku config:set KEEP_ALIVE_URL=https://atd-xmd-v3.herokuapp.com
+git push heroku main
+```
+`Procfile` and `app.json` are included (Deploy button ready).
+
+### Railway
+New Project > Deploy from GitHub repo. `railway.toml` is included.
+Set `SESSION_ID` and `KEEP_ALIVE_URL` in Variables.
+
+### Docker (Koyeb, Fly.io, Coolify, any VPS)
+```bash
+docker build -t atd-xmd-v3 .
+docker run -e SESSION_ID=ADEZ~.... -e PORT=3000 -p 3000:3000 atd-xmd-v3
+```
+
+### VPS / panel (Pterodactyl etc.)
+```bash
+npm install
+SESSION_ID=ADEZ~.... npm start
+```
