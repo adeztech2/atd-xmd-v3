@@ -95,29 +95,16 @@ Restart the bot. Now `.hello` works.
 - Some commands use free public APIs (weather, AI image, jokes, etc.). If one API is down, that one command may fail while the rest keep working.
 - Never share the `auth_info` folder. It contains your WhatsApp login session.
 
+
 ## Pair website & session IDs
 
-The `pair-site/` folder is a website where users pair their WhatsApp
-number and get a session ID with the **ADEZ** prefix.
+The pair website is a **separate project**:
+[adeztech2/atd-xmd-pair-site](https://github.com/adeztech2/atd-xmd-pair-site)
 
-Run it:
-
-```bash
-cd pair-site
-npm install
-SESSION_SECRET=choose-a-long-secret npm start
-```
-
-Then open the site, enter a WhatsApp number with country code, and
-enter the pair code in WhatsApp > Linked devices > Link with phone
-number instead.
-
-After pairing, the site gives two session IDs:
+It gives session IDs with the **ADEZ** prefix, and this bot accepts both:
 
 - **Long:** `ADEZ~<base64>` — works anywhere, no server needed.
 - **Short:** `ADEZ-XXXXXXXXXXXX` — stored on the pair website.
-
-The bot accepts both. Set environment variables where the bot runs:
 
 ```bash
 # Long session ID
@@ -131,4 +118,4 @@ SESSION_SECRET=choose-a-long-secret
 
 > ⚠️ A session ID is a full WhatsApp login. Never share it, never
 > commit it to GitHub, and only use it in your own deployment.
-> `auth_info/`, `pair-site/sessions/` and `.env` are gitignored.
+> `auth_info/` and `.env` are gitignored.
