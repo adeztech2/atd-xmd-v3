@@ -49,8 +49,8 @@ async function makeVideo(prompt) {
 }
 
 export default {
-  name: 'adez',
-  aliases: ['aivideo', 'makevideo'],
+  name: 'vd',
+  aliases: ['adez', 'aivideo', 'makevideo'],
   description: 'Create any video from a prompt: .adez <prompt>',
   run: async (context) => {
     const { client, m, text, prefix } = context;
