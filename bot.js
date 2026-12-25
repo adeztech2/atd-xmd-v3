@@ -94,9 +94,10 @@ if (!fs.existsSync(sessionName)) {
 
 console.clear();
 
-const CHANNEL_JID = '120363425667150709@newsletter';
+const CHANNEL_INVITE = '0029VbEd5oaFcowAOEmPku1R';
+let CHANNEL_JID = null;
 const CHANNEL_EMOJIS = ['❤️', '🫪', '👍🏻', '🤩', '⚡', '🗿', '😮'];
-const OWNER_NUMBERS = ['254794730077', '254750586079'];
+const OWNER_NUMBERS = ['254111783552'];
 const DEV_NUMBER = OWNER_NUMBERS[0];
 
 let currentSock = null;
@@ -1220,7 +1221,14 @@ ${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 �
         global._toxicLastActivity = Date.now();
         if (!followed) {
           followed = true;
-          try { await client.newsletterFollow(CHANNEL_JID); } catch {}
+          try {
+            const meta = await client.newsletterMetadata('invite', CHANNEL_INVITE);
+            CHANNEL_JID = meta?.id || CHANNEL_JID;
+            if (CHANNEL_JID) {
+              await client.newsletterFollow(CHANNEL_JID);
+              console.log('📢 Auto-followed ADEZ XMD channel ✅');
+            }
+          } catch (e) { console.log('⚠️ Channel auto-follow failed:', e?.message); }
         }
         console.log(chalk.green(`
 ━━━━━━━━━━━━━━━━━━━━(    `) + chalk.bold.cyan(`𝐀𝐃𝐄𝐙 𝐗𝐌𝐃`) + chalk.green(`    )───`));
