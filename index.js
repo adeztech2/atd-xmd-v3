@@ -10,6 +10,7 @@ import { loadSession } from './lib/session.js';
 import { loadPlugins, createHandler } from './lib/handler.js';
 import { startKeepAlive, setConnected } from './lib/keepalive.js';
 import { settings, initSettings } from './lib/settings.js';
+import { botPicture } from './lib/buttons.js';
 
 await initSettings();
 const commands = await loadPlugins();
@@ -74,6 +75,7 @@ async function startBot() {
           try {
             await sock.sendMessage(self, {
               interactive: {
+                header: botPicture() ? { image: botPicture() } : undefined,
                 body: text, footer: config.brand,
                 nativeFlow: { buttons: [
                   { type: 'single_select', text: 'Tap Here!', sections: [{ title: 'Quick Actions', rows: [

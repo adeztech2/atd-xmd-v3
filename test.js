@@ -91,7 +91,7 @@ await handle({
   key: { remoteJid: '254700000007@s.whatsapp.net', fromMe: false },
   message: { conversation: '2' },
 });
-assert(sent.at(-1).content.text.includes('online'));
+assert((sent.at(-1).content.text || sent.at(-1).content.caption).includes('online'));
 console.log('✅ numbered fallback 2 -> .alive');
 
 console.log('\nAll bot tests passed ✅');
