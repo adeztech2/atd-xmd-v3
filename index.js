@@ -23,6 +23,7 @@ else if (seeded.reason === 'no-session-id') {
 }
 
 let reconnectDelay = 2000;
+let badSessionCount = 0;
 
 async function startBot() {
   const { state, saveCreds } = await useMultiFileAuthState(config.authDir);
@@ -44,6 +45,7 @@ async function startBot() {
     if (qr) console.log('QR received - use the pair site instead, or scan via a QR viewer.');
     if (connection === 'open') {
       reconnectDelay = 2000;
+      badSessionCount = 0;
       console.log(`${config.botName} is online ✅`);
     }
     if (connection === 'close') {
@@ -51,6 +53,14 @@ async function startBot() {
       if (status === DisconnectReason.loggedOut) {
         console.log('Logged out. Get a fresh SESSION_ID from the pair site and redeploy.');
         return; // do NOT reconnect after logout
+      }
+      if (status === 400) {
+        badSessionCount += 1;
+        if (badSessionCount >= 5) {
+          console.log('Connection closed (400) repeatedly: SESSION_ID is invalid, incomplete, or expired.');
+          console.log('Get a fresh SESSION_ID from the pair site, update the SESSION_ID env var (exact copy, no spaces), then redeploy.');
+          return; // stop reconnect loop on bad session
+        }
       }
       console.log(`Connection closed (${status}). Reconnecting in ${reconnectDelay / 1000}s...`);
       setTimeout(() => startBot().catch((e) => console.error('Reconnect failed:', e.message)),
