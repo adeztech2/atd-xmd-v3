@@ -1223,7 +1223,7 @@ ${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 �
           try { await client.newsletterFollow(CHANNEL_JID); } catch {}
         }
         console.log(chalk.green(`
-━━━━━━━━━━━━━━━━━━━━(    `) + chalk.bold.cyan(`𝐌𝐚𝐥𝐨𝐧𝐞𝐗`) + chalk.green(`    )───`));
+━━━━━━━━━━━━━━━━━━━━(    `) + chalk.bold.cyan(`𝐀𝐃𝐄𝐙 𝐗𝐌𝐃`) + chalk.green(`    )───`));
         console.log(chalk.green(`> ───≫ `) + chalk.yellow(`🚀 Connected Successfully`) + chalk.green(`<<───`));
         console.log(chalk.green(`> `) + chalk.white(`\`々\` 𝐒𝐭𝐚𝐭𝐮𝐬 : `) + chalk.green(`Started Successfully ✓`));
         // print the LIVE access mode (fresh read), not the boot-time snapshot:
