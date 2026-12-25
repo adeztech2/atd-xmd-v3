@@ -1222,13 +1222,21 @@ ${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 �
         if (!followed) {
           followed = true;
           try {
-            const meta = await client.newsletterMetadata('invite', CHANNEL_INVITE);
-            CHANNEL_JID = meta?.id || CHANNEL_JID;
-            if (CHANNEL_JID) {
-              await client.newsletterFollow(CHANNEL_JID);
-              console.log('📢 Auto-followed ADEZ XMD channel ✅');
+            let jid = CHANNEL_JID;
+            for (const attempt of [
+              () => client.newsletterMetadata('invite', CHANNEL_INVITE),
+              () => client.newsletterMetadata(CHANNEL_INVITE)
+            ]) {
+              try { const meta = await attempt(); jid = meta?.id || meta?.jid || jid; if (jid) break; } catch {}
             }
-          } catch (e) { console.log('⚠️ Channel auto-follow failed:', e?.message); }
+            if (jid) {
+              CHANNEL_JID = jid;
+              await client.newsletterFollow(jid);
+              console.log('📢 Auto-followed ADEZ XMD channel ✅');
+            } else {
+              console.log('📢 Channel auto-follow: invite resolve not supported by this Baileys fork, skipping');
+            }
+          } catch (e) { console.log('📢 Channel auto-follow skipped:', e?.message); }
         }
         console.log(chalk.green(`
 ━━━━━━━━━━━━━━━━━━━━(    `) + chalk.bold.cyan(`𝐀𝐃𝐄𝐙 𝐗𝐌𝐃`) + chalk.green(`    )───`));
