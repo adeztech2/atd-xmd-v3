@@ -7,7 +7,7 @@ export const config = {
   ownerNumber: (process.env.OWNER_NUMBER || '254111783552').replace(/\D/g, ''),
   brand: process.env.BRAND || 'Adez Tech Nexus',
   prefix: process.env.PREFIX || '.',
-  websiteUrl: process.env.WEBSITE_URL || 'https://github.com/adeztech2/atd-xmd-v3',
+  websiteUrl: process.env.WEBSITE_URL || 'https://atd-pair.onrender.com/',
   sessionId: process.env.SESSION_ID || '',
   authDir: process.env.AUTH_DIR || 'auth',
   port: process.env.PORT !== undefined ? Number(process.env.PORT) : 3000,
