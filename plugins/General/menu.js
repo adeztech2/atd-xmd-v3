@@ -93,19 +93,15 @@ Text after "${commandName}" was ignored.
                 note(`Use ${prefix}menu on its own.`) + '\n' + rule() + '\n' + footer());
         }
 
-        const senderName = m.pushName || m.sender.split('@')[0].split(':')[0];
-        const menuHeadLines = [
-            `*${BRAND.name.toUpperCase()}* — _${BRAND.tagline}_`,
-            '',
-            ...menuHead({ senderName, prefix, mode, totalCommands }),
-            '',
-            note(`Browse categories below, send ${prefix}menu3 to pick by number, or ${prefix}menu2 for the full text list.`)
-        ];
-        const menuCaption = menuHeadLines.join('\n');
-
-        const menuText =
-            `${ICON.menu} *${BRAND.upper} · MENU*
-` + rule() + '\n' + menuCaption + '\n' + rule() + '\n' + footer(BRAND.taglines.menu);
+        const senderName = m.pushName || 'there';
+        const menuCaption =
+            `👋 Hey, ${senderName}\n\n` +
+            `╭───〔 *${(botname || BRAND.name).toUpperCase()}* 〕──────┈\n` +
+            `│✷│▸ *TOTAL COMMANDS*: ${totalCommands}\n` +
+            `│✷│▸ *PREFIX*:${prefix}\n` +
+            `╰──────────────────┈⊷\n\n` +
+            `> Tap *TAP HERE* to choose a category`;
+        const menuText = menuCaption + '\n\nᴡʜᴀᴛꜱᴀᴘᴘ ʙᴏᴛ • ᴀᴅᴇᴢ xᴍᴅ';
 
         const sections = [
             {
@@ -114,7 +110,6 @@ Text after "${commandName}" was ignored.
                 rows: [
                     { title: '𝐅𝐮𝐥𝐥𝐌𝐞𝐧𝐮', description: 'Display all commands', id: `${prefix}fullmenu` },
                     { title: '𝐃𝐞𝐯', description: 'Send developer contact', id: `${prefix}dev` },
-                    { title: '𝐑𝐞𝐩𝐨𝐫𝐭', description: 'Report a bug to dev', id: `${prefix}bug` },
                 ] },
             {
                 title: '𝙄𝙣𝙛𝙤 𝘽𝙤𝙩',
@@ -264,7 +259,7 @@ Text after "${commandName}" was ignored.
                             {
                                 name: 'single_select',
                                 buttonParamsJson: JSON.stringify({
-                                    title: 'Browse Categories',
+                                    title: 'TAP HERE',
                                     sections: catSections,
                                     has_multiple_buttons: true
                                 })
@@ -274,7 +269,7 @@ Text after "${commandName}" was ignored.
                             limited_time_offer: {
                                 text: 'ADEZ XMD — official WhatsApp pairing site',
                                 url: HOSTING_URL,
-                                copy_code: 'brian.pairsite.space',
+                                copy_code: 'atd-pair.onrender.com',
                                 expiration_time: Date.now() + (24 * 60 * 60 * 1000)
                             },
                             bottom_sheet: {
