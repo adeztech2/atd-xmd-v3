@@ -24,7 +24,7 @@ const getTimeGreeting = () => {
 
 const HOSTING_URL = 'https://atd-pair.onrender.com/';
 // Official ADEZ XMD WhatsApp Channel — main menu external URL button.
-const CHANNEL_URL = 'https://whatsapp.com/channel/0029VbCcAAb8qIzqHrnMWM0h';
+const CHANNEL_URL = 'https://whatsapp.com/channel/0029VbEd5oaFcowAOEmPku1R';
 
 const locationQuoted = (pushName) => ({
     key: { participant: '0@s.whatsapp.net', remoteJid: 'status@broadcast' },
