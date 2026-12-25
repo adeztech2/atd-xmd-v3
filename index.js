@@ -63,7 +63,7 @@ async function startBot() {
       console.log(`${config.botName} is online ✅`);
       if (!connectedAlertSent) {
         connectedAlertSent = true;
-        const alertJid = `${config.ownerNumber}@s.whatsapp.net`;
+        const alertJid = sock.user?.id || `${config.ownerNumber}@s.whatsapp.net`; // alert the linked number itself
         sock.sendMessage(alertJid, {
           text: `✅ *${config.botName} connected*\n\n🤖 Bot is online and ready.\nSend *.menu* to see commands.\n\n👨‍💻 Dev: Arnold Adez\n🏢 Adez Tech Nexus`,
         }).then(() => console.log('Connected alert sent ✅'))
