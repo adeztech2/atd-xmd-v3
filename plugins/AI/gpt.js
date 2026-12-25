@@ -1,5 +1,6 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { groqChat } from '../../lib/groqChat.js';
+import { nyxAI } from '../../lib/nyx.js';
 
 import { legacyCard } from '../../lib/brand.js';
 
@@ -26,6 +27,11 @@ export default {
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
             await sendInteractive(client, m, `${legacyCard(`GPT`, `${reply}`)}`);
         } catch (error) {
+            try {
+                const reply = await nyxAI(text);
+                await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
+                return sendInteractive(client, m, `${legacyCard(`GPT`, `${reply}`)}`);
+            } catch {}
             console.error('GPT error:', error);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             await sendInteractive(client, m, `${legacyCard(`GPT`, `${error.message || error}`)}`);
