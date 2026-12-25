@@ -23,3 +23,44 @@
 </a>
 
 </div
+
+---
+
+## 🚀 How to Deploy ADEZ XMD
+
+### Step 1: Get your SESSION ID
+1. Open the pairing site: https://atd-pair.onrender.com
+2. Enter your WhatsApp number with country code (e.g. `2547XXXXXXXX`)
+3. Tap **Get Pairing Code**, then on WhatsApp go to **Settings → Linked Devices → Link a Device → Link with phone number** and enter the code
+4. The bot sends your `SESSION_ID` to your own WhatsApp — copy it. Never share it with anyone.
+
+### Step 2A: Deploy on Render (Docker)
+1. Go to [render.com](https://render.com) → **New → Web Service** → connect this repo `adeztech2/atd-xmd-v3`
+2. Runtime: **Docker** (the included `Dockerfile` uses Node 22)
+3. Add Environment Variables:
+   - `SESSION` = your SESSION_ID from Step 1
+   - `DEVICE` = `default`
+   - `BOTNAME` = `ADEZ XMD` (optional)
+4. Click **Deploy**. When logs show the bot connected, send `.menu` on WhatsApp.
+
+### Step 2B: Deploy on Heroku
+1. Click the **Deploy on Heroku** button at the top of this README
+2. Fill in `SESSION` (your SESSION_ID) and `DEVICE=default`
+3. Click **Deploy App**, then turn on the **web** dyno under Resources
+4. Send `.menu` on WhatsApp to test
+
+### Step 2C: Deploy on Railway
+1. Go to [railway.app](https://railway.app) → **New Project → Deploy from GitHub repo** → select this repo
+2. Add variables: `SESSION` = your SESSION_ID, `DEVICE` = `default`
+3. Railway builds from the `Dockerfile` automatically. Send `.menu` to test.
+
+### Environment Variables
+| Variable | Required | Description |
+|---|---|---|
+| `SESSION` | ✅ | Session ID from the pairing site |
+| `DEVICE` | ✅ | `default`, `android`, or `ios` |
+| `BOTNAME` | ❌ | Bot name (default: ADEZ XMD) |
+| `CODE` | ❌ | Country code (default: 254) |
+
+### ⚠️ Warning
+This bot uses an unofficial WhatsApp connection (Baileys). Test on a spare number first — your number can be restricted or banned. Never share your SESSION ID.
