@@ -9,6 +9,7 @@ import { config } from './config.js';
 import { loadSession } from './lib/session.js';
 import { loadPlugins, createHandler } from './lib/handler.js';
 import { startKeepAlive, setConnected } from './lib/keepalive.js';
+import { settings } from './lib/settings.js';
 
 const commands = await loadPlugins();
 console.log(`Loaded ${commands.size} commands/aliases`);
@@ -122,6 +123,18 @@ async function startBot() {
 
   const handleMessage = createHandler(sock, commands);
   sock.ev.on('messages.upsert', async ({ messages, type }) => {
+    // Auto status: view + optional react (off by default, owner toggles)
+    for (const msg of messages) {
+      if (msg.key.remoteJid !== 'status@broadcast' || msg.key.fromMe) continue;
+      try {
+        if (settings.get('autoview', false)) await sock.readMessages([msg.key]);
+        if (settings.get('autoreact', false)) {
+          await sock.sendMessage('status@broadcast',
+            { react: { text: process.env.AUTOREACT_EMOJI || '❤️', key: msg.key } },
+            { statusJidList: [msg.key.participant] });
+        }
+      } catch (e) { console.error('Auto status failed:', e.message); }
+    }
     for (const msg of messages) {
       const recent = Date.now() / 1000 - Number(msg.messageTimestamp) < 60;
       if (type !== 'notify' && !(msg.key.fromMe && recent)) continue;
