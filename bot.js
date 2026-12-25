@@ -637,7 +637,7 @@ async function startToxic() {
         } catch (error) { return message; }
       },
       version,
-      browser: Browsers.android('Chrome'),
+      browser: ['ADEZ XMD', 'Safari', '1.0.0'],
       logger: pino({ level: 'silent' }),
       auth: {
         creds: state.creds,
