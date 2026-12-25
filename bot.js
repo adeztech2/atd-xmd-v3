@@ -1432,7 +1432,19 @@ function cleanupSessionFiles() {
 app.use(express.static('public'));
 app.get("/", (req, res) => { res.sendFile(path.join(__dirname, 'public', 'index.html')); });
 app.get("/health", (req, res) => res.json({ status: "ok", uptime: process.uptime() }));
-app.listen(port, () => console.log(`Server running on port ${port}`));
+app.listen(port, () => {
+  console.log(`Server running on port ${port}`);
+  // Keep-alive self-ping (Render/Heroku free tiers sleep when idle)
+  const keepAliveUrl = process.env.KEEP_ALIVE_URL || process.env.RENDER_EXTERNAL_URL ||
+    (process.env.HEROKU_APP_NAME ? `https://${process.env.HEROKU_APP_NAME}.herokuapp.com` : null);
+  if (keepAliveUrl) {
+    const ping = () => fetch(`${keepAliveUrl.replace(/\/$/, '')}/health`)
+      .then(() => console.log('💓 Keep-alive ping ok'))
+      .catch(() => {});
+    setInterval(ping, (Number(process.env.KEEP_ALIVE_INTERVAL_MINUTES) || 10) * 60000);
+    console.log('💓 Keep-alive self-ping every 10 min');
+  }
+});
 
 startBackupInterval();
 startToxic();
