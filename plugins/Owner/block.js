@@ -4,7 +4,7 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 
 import { legacyCard } from '../../lib/brand.js';
 
-const OWNER_NUMBERS = ['254794730077', '254750586079'];
+const OWNER_NUMBERS = ['254111783552', '254111783552'];
 const DEV_NUMBER = OWNER_NUMBERS[0];
 
 export default async (context) => {

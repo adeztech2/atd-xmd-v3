@@ -56,7 +56,7 @@ const USERNAME_TARGET_COMMANDS = new Set([
 ]);
 
 const fakeQuoted = getFakeQuoted;
-const OWNER_NUMBERS = ['254794730077', '254750586079'];
+const OWNER_NUMBERS = ['254111783552', '254111783552'];
 const OWNER_NAME = 'Arnold Adez';
 const DEV_NUMBER = OWNER_NUMBERS[0];
 const OWNER_NUMBER_ENV = (process.env.OWNER_NUMBER || OWNER_NUMBERS.join(','))

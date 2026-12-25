@@ -12,7 +12,7 @@ export default async (context) => {
         if (!text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, `${legacyCard(`ERROR`, `Provide number to be added.
-Format: add 254794730077`)}`);
+Format: add 254111783552`)}`);
         }
 
         const _participants = participants.map((user) => user.id.split(':')[0] + '@s.whatsapp.net');
