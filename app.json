@@ -1,9 +1,9 @@
 {
   "name": "ADEZ XMD",
   "description": "⚡ A lightning-fast WhatsApp bot with multi-device support, built on Node.js & Baileys.",
-  "website": "https://github.com/adeztech2/atd-xmd-v3#readme",
-  "repository": "https://github.com/adeztech2/atd-xmd-v3.git",
-  "logo": "https://raw.githubusercontent.com/adeztech2/atd-xmd-v3/main/Malone.jpg",
+  "website": "https://github.com/adeztech2/baileys#readme",
+  "repository": "https://github.com/adeztech2/baileys.git",
+  "logo": "https://raw.githubusercontent.com/adeztech2/baileys/main/Malone.jpg",
   "success_url": "/",
   "keywords": [
     "whatsapp-bot",
