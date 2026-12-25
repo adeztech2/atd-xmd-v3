@@ -9,6 +9,7 @@ export const config = {
   prefix: process.env.PREFIX || '.',
   websiteUrl: process.env.WEBSITE_URL || 'https://atd-pair.onrender.com/',
   sessionId: process.env.SESSION_ID || '',
+  pairNumber: (process.env.PAIR_NUMBER || '').replace(/\D/g, ''),
   authDir: process.env.AUTH_DIR || 'auth',
   port: process.env.PORT !== undefined ? Number(process.env.PORT) : 3000,
   keepAliveUrl: (process.env.KEEP_ALIVE_URL || process.env.RENDER_EXTERNAL_URL || '').replace(/\/+$/, ''),

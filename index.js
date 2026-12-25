@@ -29,6 +29,7 @@ async function startBot() {
   const { state, saveCreds } = await useMultiFileAuthState(config.authDir);
   const { version } = await fetchLatestBaileysVersion().catch(() => ({ version: undefined }));
 
+  console.log(`Auth: registered=${Boolean(state.creds.registered)} me=${Boolean(state.creds.me?.id)} platform=${state.creds.platform || 'unknown'}`);
   const sock = makeWASocket({
     version,
     auth: state,
@@ -36,6 +37,18 @@ async function startBot() {
     printQRInTerminal: false,
     browser: [config.botName, 'Chrome', '1.0.0'],
   });
+
+  // Direct pairing fallback: set PAIR_NUMBER (no SESSION_ID) and the
+  // pairing code is printed in logs. Enter it in WhatsApp quickly.
+  if (config.pairNumber && !state.creds.registered) {
+    setTimeout(async () => {
+      try {
+        const code = await sock.requestPairingCode(config.pairNumber);
+        console.log(`PAIRING CODE for ${config.pairNumber}: ${code}`);
+        console.log('WhatsApp > Linked devices > Link with phone number instead > enter code');
+      } catch (e) { console.error('Pairing code failed:', e.message); }
+    }, 3000);
+  }
 
   // Save credential updates whenever WhatsApp rotates them.
   sock.ev.on('creds.update', saveCreds);
