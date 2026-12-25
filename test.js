@@ -65,7 +65,7 @@ assert(Buffer.isBuffer(menuMsg.header.image) && menuMsg.header.image.length > 10
 assert(menuMsg.body.includes('TOTAL PLUGINS'));
 const tapBtn = menuMsg.nativeFlow.buttons[0];
 assert.strictEqual(tapBtn.type, 'single_select');
-assert.strictEqual(tapBtn.title, 'TAP HERE 👇');
+assert.strictEqual(tapBtn.title, 'TAP HERE');
 const rows = tapBtn.sections[0].rows;
 assert(rows.some((r) => r.id === '.menu general'));
 assert(rows.some((r) => r.id === '.menu group'));
