@@ -36,9 +36,10 @@ async function makeVideo(prompt) {
     const frames = Math.round(dur * 30);
     const out = path.join(dir, 'adez.mp4');
     // Animated zoom/pan over the AI scene + title text
-    const title = prompt.replace(/[':]/g, '').slice(0, 60);
+    const titleFile = path.join(dir, 'title.txt');
+    fs.writeFileSync(titleFile, prompt.slice(0, 60));
     await exec('ffmpeg', ['-y', '-v', 'error', '-loop', '1', '-i', img, '-i', path.join(dir, 'voice.mp3'),
-      '-vf', `scale=1280:720,zoompan=z='min(zoom+0.0012,1.25)':d=${frames}:s=1280x720:fps=30,drawtext=text='${title}':fontcolor=white:fontsize=36:borderw=2:x=(w-text_w)/2:y=h-70`,
+      '-vf', `scale=1280:720,zoompan=z='min(zoom+0.0012,1.25)':d=${frames}:s=1280x720:fps=30,drawtext=textfile='${titleFile}':fontcolor=white:fontsize=36:borderw=2:x=(w-text_w)/2:y=h-70`,
       '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-t', String(dur), out],
       { timeout: 240000 });
     return fs.readFileSync(out);
