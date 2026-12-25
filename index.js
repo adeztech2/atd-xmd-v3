@@ -24,6 +24,7 @@ else if (seeded.reason === 'no-session-id') {
 
 let reconnectDelay = 2000;
 let badSessionCount = 0;
+let connectedAlertSent = false;
 
 async function startBot() {
   const { state, saveCreds } = await useMultiFileAuthState(config.authDir);
@@ -60,6 +61,14 @@ async function startBot() {
       reconnectDelay = 2000;
       badSessionCount = 0;
       console.log(`${config.botName} is online ✅`);
+      if (!connectedAlertSent) {
+        connectedAlertSent = true;
+        const alertJid = `${config.ownerNumber}@s.whatsapp.net`;
+        sock.sendMessage(alertJid, {
+          text: `✅ *${config.botName} connected*\n\n🤖 Bot is online and ready.\nSend *.menu* to see commands.\n\n👨‍💻 Dev: Arnold Adez\n🏢 Adez Tech Nexus`,
+        }).then(() => console.log('Connected alert sent ✅'))
+          .catch((e) => console.error('Connected alert failed:', e.message));
+      }
     }
     if (connection === 'close') {
       const status = lastDisconnect?.error?.output?.statusCode;
