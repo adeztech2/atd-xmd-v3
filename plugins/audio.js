@@ -1,5 +1,6 @@
 // Audio effects/conversion with ffmpeg on replied audio/video.
 import fs from 'node:fs';
+import { ensureFfmpeg } from '../lib/binaries.js';
 import os from 'node:os';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
@@ -26,7 +27,7 @@ async function ffmpeg(buffer, args, outExt = 'mp3') {
   const output = path.join(dir, `out.${outExt}`);
   try {
     fs.writeFileSync(input, buffer);
-    await run('ffmpeg', ['-y', '-i', input, ...args, output], { timeout: 120000 });
+    await run(await ensureFfmpeg(), ['-y', '-i', input, ...args, output], { timeout: 120000 });
     const out = fs.readFileSync(output);
     if (!out.length) throw new Error('ffmpeg produced empty file');
     return out;

@@ -1,5 +1,6 @@
 // Media editing with sharp + ffmpeg on replied image/video/sticker.
 import fs from 'node:fs';
+import { ensureFfmpeg } from '../lib/binaries.js';
 import os from 'node:os';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
@@ -37,7 +38,7 @@ async function ffmpegConvert(buffer, inExt, outExt, args) {
   const output = path.join(dir, `out.${outExt}`);
   try {
     fs.writeFileSync(input, buffer);
-    await run('ffmpeg', ['-y', '-i', input, ...args, output], { timeout: 120000 });
+    await run(await ensureFfmpeg(), ['-y', '-i', input, ...args, output], { timeout: 120000 });
     const out = fs.readFileSync(output);
     if (!out.length) throw new Error('ffmpeg produced empty file');
     return out;
@@ -89,7 +90,7 @@ export default [
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'adez-attp-'));
     try {
       pngs.forEach((png, i) => fs.writeFileSync(path.join(dir, `f${i}.png`), png));
-      await run('ffmpeg', ['-y', '-framerate', '2', '-i', path.join(dir, 'f%d.png'), '-loop', '0', path.join(dir, 'out.gif')], { timeout: 60000 });
+      await run(await ensureFfmpeg(), ['-y', '-framerate', '2', '-i', path.join(dir, 'f%d.png'), '-loop', '0', path.join(dir, 'out.gif')], { timeout: 60000 });
       const gif = fs.readFileSync(path.join(dir, 'out.gif'));
       await ctx.sock.sendMessage(ctx.jid, { video: gif, gifPlayback: true, caption: ctx.query }, { quoted: ctx.msg });
     } finally { fs.rmSync(dir, { recursive: true, force: true }); }

@@ -7,14 +7,14 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fetchPublic } from '../lib/net.js';
+import { ensureYtdlp, ensureFfmpeg } from '../lib/binaries.js';
 
 const run = promisify(execFile);
 const MAX_MB = Number(process.env.DOWNLOAD_MAX_MB) || 50;
 const MAX_MINUTES = Number(process.env.DOWNLOAD_MAX_MINUTES) || 15;
-const YTDLP = process.env.YTDLP_PATH || 'yt-dlp';
-
 async function ytdlp(args, timeout = 180000) {
-  return run(YTDLP, ['--no-playlist', '--no-warnings', ...args],
+  const [bin, ffmpeg] = await Promise.all([ensureYtdlp(), ensureFfmpeg().catch(() => null)]);
+  return run(bin, [...(ffmpeg ? ['--ffmpeg-location', ffmpeg] : []), '--no-playlist', '--no-warnings', ...args],
     { timeout, maxBuffer: 10 * 1024 * 1024 });
 }
 
@@ -25,10 +25,10 @@ async function download(query, kind) {
   const base = kind === 'audio'
     ? ['-x', '--audio-format', 'mp3', '--audio-quality', '5']
     : ['-f', 'bv*[height<=720]+ba/b[height<=720]/b', '--merge-output-format', 'mp4'];
-  const attempts = clients.map((client) => [
+  const attempts = [...clients.map((client) => [
     ...base,
     ...(client ? ['--extractor-args', `youtube:player_client=${client}`] : []),
-  ]);
+  ]), [...base, '--no-check-certificates']];
   let lastError;
   for (const attempt of attempts) {
     try {
