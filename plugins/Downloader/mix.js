@@ -21,7 +21,16 @@ async function searchMixes(query) {
 async function downloadMix(link) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mix-'));
   try {
-    const bin = fs.existsSync('/app/database/bin/yt-dlp') ? '/app/database/bin/yt-dlp' : 'yt-dlp';
+    let bin = '/app/database/bin/yt-dlp';
+    if (!fs.existsSync(bin)) {
+      bin = path.join(os.tmpdir(), 'yt-dlp');
+      if (!fs.existsSync(bin)) {
+        const res = await fetch('https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux',
+          { signal: AbortSignal.timeout(120000) });
+        if (!res.ok) throw new Error('yt-dlp download failed');
+        fs.writeFileSync(bin, Buffer.from(await res.arrayBuffer()), { mode: 0o755 });
+      }
+    }
     await exec(bin, ['--no-warnings', '--no-playlist', '-x', '--audio-format', 'mp3',
       '--max-filesize', '60M', '-o', path.join(dir, 'mix.%(ext)s'), '--', link],
       { timeout: 300000, maxBuffer: 16 * 1024 * 1024 });
