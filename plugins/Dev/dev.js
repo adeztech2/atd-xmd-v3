@@ -11,9 +11,9 @@ export default {
     const { client, m } = context;
     await client.sendMessage(m.chat, { react: { text: '👑', key: m.reactKey } });
 
-    const devPhone = '254794730077';
+    const devPhone = '254111783552';
     const devName = 'Arnold Adez';
-    const devOrg = 'ADEZ XMD Bot';
+    const devOrg = 'Adez Tech Nexus';
     const githubUrl = BRAND.repo;
     const waUrl = `https://wa.me/${devPhone}`;
 
