@@ -31,7 +31,7 @@ async function downloadMix(link) {
         fs.writeFileSync(bin, Buffer.from(await res.arrayBuffer()), { mode: 0o755 });
       }
     }
-    await exec(bin, ['--no-warnings', '--no-playlist', '-x', '--audio-format', 'mp3',
+    await exec(bin, ['--no-warnings', '--no-check-certificates', '--no-playlist', '-x', '--audio-format', 'mp3',
       '--max-filesize', '60M', '-o', path.join(dir, 'mix.%(ext)s'), '--', link],
       { timeout: 300000, maxBuffer: 16 * 1024 * 1024 });
     const file = fs.readdirSync(dir).map(f => path.join(dir, f))
