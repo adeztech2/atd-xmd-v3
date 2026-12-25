@@ -11,7 +11,7 @@ const owner = (name, description, execute) => ({
 });
 
 export default [
-  owner('mode', 'public/private mode', async ({ args, reply }) => {
+  { name: 'mode', category: 'Bot Settings', permission: 'sudo', description: 'public/private mode', execute: async ({ args, reply }) => {
     const mode = (args[0] || '').toLowerCase();
     if (!['public', 'private'].includes(mode)) {
       return reply(`❌ Usage: ${config.prefix}mode public/private (now: ${config.mode})`);
@@ -20,13 +20,13 @@ export default [
       await settings.set('mode', mode);
       await reply(`✅ Mode changed to ${mode}`);
     } catch (e) { await reply(`❌ Mode change failed: ${e.message}`); }
-  }),
+  } },
   owner('setprefix', 'Change prefix', async ({ args, reply }) => {
     const prefix = (args[0] || '').trim();
-    if (!prefix || prefix.length > 3) return reply(`❌ Usage: ${config.prefix}setprefix [symbol]`);
+    if (!prefix || (prefix !== 'none' && prefix.length > 3)) return reply(`❌ Usage: ${config.prefix}setprefix [symbol]`);
     try {
       await settings.set('prefix', prefix);
-      await reply(`✅ Prefix changed to ${prefix}`);
+      await reply(prefix === 'none' ? '✅ Prefix changed to none (type menu, play, alive without a dot)' : `✅ Prefix changed to ${prefix}`);
     } catch (e) { await reply(`❌ Prefix change failed: ${e.message}`); }
   }),
   owner('setbotname', 'Change bot name', async ({ query, reply }) => {

@@ -5,7 +5,7 @@ const LABELS = {
   alwaysonline: 'Always online', anticall: 'Anti call', chatbot: 'Chatbot',
 };
 export default Object.entries(LABELS).map(([name, label]) => ({
-  name, category: 'Auto', permission: 'owner', description: `${label} on/off`,
+  name, category: 'Auto', permission: 'sudo', description: `${label} on/off`,
   async execute({ args, reply }) {
     const arg = (args[0] || '').toLowerCase();
     try {

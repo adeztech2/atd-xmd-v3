@@ -11,7 +11,7 @@ for (const name of ['menu', 'ping', 'alive', 'tagall', 'kick', 'promote', 'demot
 }
 console.log(`✅ ${commands.size} commands/aliases loaded`);
 
-assert.deepStrictEqual(parseCommand('.kick @2547'), { name: 'kick', args: ['@2547'], query: '@2547' });
+assert.deepStrictEqual(parseCommand('.kick @2547'), { name: 'kick', args: ['@2547'], query: '@2547', noPrefix: false });
 assert.strictEqual(parseCommand('hello'), null);
 
 // Session round-trip (pair site format -> bot)
