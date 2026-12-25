@@ -1,4 +1,4 @@
-// A.T.D XMD v3 - Baileys 7 (ESM, Node >= 20)
+// ADEZ XMD - Baileys 7 (ESM, Node >= 20)
 import makeWASocket, {
   useMultiFileAuthState,
   DisconnectReason,

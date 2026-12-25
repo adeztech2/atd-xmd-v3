@@ -2,7 +2,7 @@
 try { process.loadEnvFile(); } catch { /* no .env file - fine */ }
 
 export const config = {
-  botName: process.env.BOT_NAME || 'A.T.D XMD v3',
+  botName: process.env.BOT_NAME || 'ADEZ XMD',
   ownerName: process.env.OWNER_NAME || 'Arnold Adez',
   ownerNumber: (process.env.OWNER_NUMBER || '254111783552').replace(/\D/g, ''),
   brand: process.env.BRAND || 'Adez Tech Nexus',

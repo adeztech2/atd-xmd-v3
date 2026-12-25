@@ -1,4 +1,4 @@
-# A.T.D XMD v3 (Baileys 7)
+# ADEZ XMD (Baileys 7)
 
 WhatsApp bot - Node.js >= 20, Baileys 7.3.0 (ESM).
 Dev: Arnold Adez | Brand: Adez Tech Nexus | Prefix: `.`
