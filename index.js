@@ -8,7 +8,7 @@ import pino from 'pino';
 import { config } from './config.js';
 import { loadSession } from './lib/session.js';
 import { loadPlugins, createHandler } from './lib/handler.js';
-import { startKeepAlive } from './lib/keepalive.js';
+import { startKeepAlive, setConnected } from './lib/keepalive.js';
 
 const commands = await loadPlugins();
 console.log(`Loaded ${commands.size} commands/aliases`);
@@ -25,6 +25,8 @@ else if (seeded.reason === 'no-session-id') {
 let reconnectDelay = 2000;
 let badSessionCount = 0;
 let connectedAlertSent = false;
+let lastDrop = null;
+let lastNotice = 0;
 
 async function startBot() {
   const { state, saveCreds } = await useMultiFileAuthState(config.authDir);
@@ -36,7 +38,7 @@ async function startBot() {
     auth: state,
     logger: pino({ level: 'silent' }),
     printQRInTerminal: false,
-    browser: [config.botName, 'Chrome', '1.0.0'],
+    markOnlineOnConnect: false,
   });
 
   // Direct pairing fallback: set PAIR_NUMBER (no SESSION_ID) and the
@@ -57,22 +59,48 @@ async function startBot() {
   sock.ev.on('connection.update', (update) => {
     const { connection, lastDisconnect, qr } = update;
     if (qr) console.log('QR received - use the pair site instead, or scan via a QR viewer.');
+    if (connection) setConnected(connection === 'open');
     if (connection === 'open') {
       reconnectDelay = 2000;
       badSessionCount = 0;
       console.log(`${config.botName} is online ✅`);
+      const self = `${(sock.user?.id || config.ownerNumber).split(':')[0].split('@')[0]}@s.whatsapp.net`;
       if (!connectedAlertSent) {
         connectedAlertSent = true;
-        const alertJid = sock.user?.id || `${config.ownerNumber}@s.whatsapp.net`; // alert the linked number itself
-        sock.sendMessage(alertJid, {
-          text: `✅ *${config.botName} connected*\n\n🤖 Bot is online and ready.\nSend *.menu* to see commands.\n\n👨‍💻 Dev: Arnold Adez\n🏢 Adez Tech Nexus`,
-        }).then(() => console.log('Connected alert sent ✅'))
-          .catch((e) => console.error('Connected alert failed:', e.message));
+        setTimeout(async () => {
+          const text = `✅ *${config.botName} CONNECTED*\nPrefix: ${config.prefix} | Dev: ${config.ownerName}`;
+          try {
+            await sock.sendMessage(self, {
+              interactive: {
+                body: text, footer: config.brand,
+                nativeFlow: { buttons: [
+                  { type: 'single_select', text: 'Tap Here!', sections: [{ title: 'Quick Actions', rows: [
+                    { title: 'Menu', description: 'Browse all commands', id: `${config.prefix}menu` },
+                    { title: 'Ping', description: 'Check speed', id: `${config.prefix}ping` },
+                    { title: 'Alive', description: 'Check the bot is online', id: `${config.prefix}alive` },
+                    { title: 'Website', description: 'Pair website', id: `${config.prefix}website` },
+                  ] }] },
+                ] },
+              },
+            });
+          } catch {
+            await sock.sendMessage(self, { text: `${text}\n\n${config.prefix}menu  ${config.prefix}ping  ${config.prefix}alive` });
+          }
+          console.log('Connected alert sent ✅');
+        }, 5000);
+      } else if (lastDrop && Date.now() - lastNotice > 120000) {
+        lastNotice = Date.now();
+        const when = new Date(lastDrop.at).toLocaleTimeString('en-GB', { timeZone: 'Africa/Nairobi' });
+        sock.sendMessage(self, { text: `⚠️ *BOT DISCONNECTED*\nConnection lost at ${when} (code ${lastDrop.code}).\nReconnected ✅` })
+          .catch((e) => console.error('Disconnect notice failed:', e.message));
+        lastDrop = null;
       }
     }
     if (connection === 'close') {
       const status = lastDisconnect?.error?.output?.statusCode;
-      if (status === DisconnectReason.loggedOut) {
+      const conflict = /conflict/i.test(lastDisconnect?.error?.message || '');
+      lastDrop = lastDrop || { code: status ?? 'unknown', at: Date.now() };
+      if (status === DisconnectReason.loggedOut && !conflict) {
         console.log('Logged out. Get a fresh SESSION_ID from the pair site and redeploy.');
         return; // do NOT reconnect after logout
       }
@@ -84,17 +112,21 @@ async function startBot() {
           return; // stop reconnect loop on bad session
         }
       }
-      console.log(`Connection closed (${status}). Reconnecting in ${reconnectDelay / 1000}s...`);
-      setTimeout(() => startBot().catch((e) => console.error('Reconnect failed:', e.message)),
-        reconnectDelay);
+      // 440/conflict = another copy using this session: wait longer.
+      const wait = status === 440 || conflict ? 30000 : reconnectDelay;
+      console.log(`Connection closed (${status}). Reconnecting in ${wait / 1000}s...`);
+      setTimeout(() => startBot().catch((e) => console.error('Reconnect failed:', e.message)), wait);
       reconnectDelay = Math.min(reconnectDelay * 2, 60_000); // backoff, max 60s
     }
   });
 
   const handleMessage = createHandler(sock, commands);
   sock.ev.on('messages.upsert', async ({ messages, type }) => {
-    if (type !== 'notify') return;
-    for (const msg of messages) await handleMessage(msg);
+    for (const msg of messages) {
+      const recent = Date.now() / 1000 - Number(msg.messageTimestamp) < 60;
+      if (type !== 'notify' && !(msg.key.fromMe && recent)) continue;
+      await handleMessage(msg);
+    }
   });
 
   return sock;
