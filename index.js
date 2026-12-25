@@ -9,8 +9,9 @@ import { config } from './config.js';
 import { loadSession } from './lib/session.js';
 import { loadPlugins, createHandler } from './lib/handler.js';
 import { startKeepAlive, setConnected } from './lib/keepalive.js';
-import { settings } from './lib/settings.js';
+import { settings, initSettings } from './lib/settings.js';
 
+await initSettings();
 const commands = await loadPlugins();
 console.log(`Loaded ${commands.size} commands/aliases`);
 
@@ -122,6 +123,34 @@ async function startBot() {
   });
 
   const handleMessage = createHandler(sock, commands);
+  sock.ev.on('call', async (calls) => {
+    if (!settings.get('anticall', false)) return;
+    for (const call of calls) {
+      if (call.status === 'offer') {
+        await sock.rejectCall(call.id, call.from).catch(() => {});
+        await sock.sendMessage(call.from, { text: '🚫 Calls are not accepted (anti-call).' }).catch(() => {});
+      }
+    }
+  });
+  sock.ev.on('group-participants.update', async ({ id, participants, action }) => {
+    try {
+      if (action === 'add' && settings.chatOn('welcome', id)) {
+        for (const p of participants) {
+          await sock.sendMessage(id, { text: `👋 Welcome @${p.split('@')[0]}!`, mentions: [p] });
+        }
+      }
+      if ((action === 'remove' || action === 'leave') && settings.chatOn('goodbye', id)) {
+        for (const p of participants) {
+          await sock.sendMessage(id, { text: `👋 Goodbye @${p.split('@')[0]}`, mentions: [p] });
+        }
+      }
+    } catch (e) { console.error('Welcome/goodbye failed:', e.message); }
+  });
+  const onlineTimer = setInterval(() => {
+    if (settings.get('alwaysonline', false)) sock.sendPresenceUpdate('available').catch(() => {});
+  }, 60000);
+  onlineTimer.unref?.();
+
   sock.ev.on('messages.upsert', async ({ messages, type }) => {
     // Auto status: view + optional react (off by default, owner toggles)
     for (const msg of messages) {

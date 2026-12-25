@@ -1,15 +1,31 @@
+import { config } from '../config.js';
 import { settings } from '../lib/settings.js';
+import { botPicture } from '../lib/buttons.js';
+
+const AUTO = ['autoview', 'autoreact', 'autoread', 'autotyping',
+  'autorecording', 'alwaysonline', 'anticall', 'chatbot'];
+
 export default {
-  name: 'settings', category: 'Owner', permission: 'owner',
+  name: 'settings', category: 'Main', permission: 'owner',
   description: 'Show bot settings',
-  async execute({ jid, reply }) {
-    await reply([
-      '⚙️ *Settings*',
-      `👀 Auto view status: ${settings.get('autoview', false) ? 'ON ✅' : 'OFF ❌'}`,
-      `❤️ Auto react status: ${settings.get('autoreact', false) ? 'ON ✅' : 'OFF ❌'}`,
-      `🤖 Chatbot (this chat): ${settings.chatOn('chatbot', jid) ? 'ON ✅' : 'OFF ❌'}`,
+  async execute({ sock, jid, msg }) {
+    const text = [
+      '⚙️ *Bot Settings*',
+      `🤖 Name: ${config.botName}`,
+      `🔣 Prefix: ${config.prefix}`,
+      `🌐 Mode: ${config.mode}`,
+      `👨‍💻 Owner: ${config.ownerName} (${config.ownerNumber})`,
+      `🖼️ Picture: ${settings.get('botPic') ? 'custom' : 'default'}`,
+      `🗄️ Storage: ${settings.usingSupabase ? 'Supabase' : 'file (set SUPABASE_URL + SUPABASE_KEY)'}`,
       '',
-      '.autoview on/off  .autoreact on/off  .chatbot on/off',
-    ].join('\n'));
+      '*Auto features*',
+      ...AUTO.map((k) => `${settings.get(k, false) ? '✅' : '❌'} ${k}: ${settings.get(k, false) ? 'ON' : 'OFF'}`),
+    ].join('\n');
+    const picture = botPicture();
+    if (picture) {
+      try { return await sock.sendMessage(jid, { image: picture, caption: text }, { quoted: msg }); }
+      catch { /* text fallback */ }
+    }
+    return sock.sendMessage(jid, { text }, { quoted: msg });
   },
 };

@@ -7,6 +7,7 @@ export const config = {
   ownerNumber: (process.env.OWNER_NUMBER || '254111783552').replace(/\D/g, ''),
   brand: process.env.BRAND || 'Adez Tech Nexus',
   prefix: process.env.PREFIX || '.',
+  mode: process.env.MODE || 'public',
   websiteUrl: process.env.WEBSITE_URL || 'https://atd-pair.onrender.com/',
   sessionId: process.env.SESSION_ID || '',
   pairNumber: (process.env.PAIR_NUMBER || '').replace(/\D/g, ''),
