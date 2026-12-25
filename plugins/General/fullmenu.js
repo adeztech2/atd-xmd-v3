@@ -1,75 +1,32 @@
-import { getCommandCategories } from '../../lib/menuCommands.js';
-import { getDeviceMode } from '../../lib/deviceMode.js';
-import { ButtonV2 } from '@whiskeysockets/baileys';
-import { BRAND, version, rule, sectionRaw, footer, menuHead, commandList, timeGreeting, ICON } from '../../lib/brand.js';
+// ADEZ XMD full menu — commands listed one per line (vertical) per category
+const CATEGORIES = {"GENERAL": ["advice", "aimenu", "alay", "alive", "animemenu", "buttonz", "calc", "catfact", "checkid", "country", "credits", "del", "devmenu", "downloadmenu", "editingmenu", "effectsmenu", "fact", "fancy", "fetch", "fullmenu", "gamesmenu", "gaycheck", "generalmenu", "groupmenu", "help", "herokumenu", "hi", "isbot", "joke", "logomenu", "lookup", "menu", "menu2", "menu3", "nsfwmenu", "ownermenu", "pair", "pdf", "ping", "privacymenu", "profile", "profilegc", "quote", "random-anime", "reactionsmenu", "readmore", "report", "roast", "script", "settingsmenu", "sportsmenu", "start", "stats", "support", "technews", "tempinbox", "tempmail", "tesq", "test", "translate", "uptime", "utilsmenu", "vcf", "vd", "virtualnumber", "weather"], "SETTINGS": ["addsudo", "allow", "anticall", "antidelete", "antidemote", "antiedit", "antiforeign", "antipromote", "antitag", "antiviewonce", "autoai", "autobio", "autolike", "autoreact", "autoread", "autoview", "ban", "banlist", "chatbotpm", "checksudo", "delsudo", "device", "events", "gcpresence", "gcsettings", "language", "maloneai", "mode", "multiprefix", "off", "on", "prefix", "presence", "reaction", "setmention", "settings", "startmessage", "stealth", "stickerwm", "unban"], "OWNER": ["addbutton", "afterread", "archive", "block", "blocklist", "botgc", "broadcast", "clear", "cleartmp", "deletechat", "fullpp", "joingc", "jpm", "kill", "leavegc", "newdisap", "oadmin", "powner", "restart", "save", "shutdown", "tag", "testbutton", "unarchive", "unblock", "update", "updatebails"], "DEV": ["addcmd", "delcmd", "dev", "devpanel", "eval", "getcmd", "getfunc", "shell"], "HEROKU": ["allvar", "getvar", "setvar", "vupdate"], "PRIVACY": ["callprivacy", "groupadd", "lastseen", "messageprivacy", "mypp", "mystatus", "online", "privacy"], "GROUP": ["add", "addbadword", "afk", "antibadword", "antibot", "antigroupstatus", "antilink", "antilinkgc", "antispam", "antistatusmention", "antisticker", "approve", "approve-all", "approverandom", "badwordlist", "blockedgcs", "blockgc", "chstatus", "clearchat", "close", "delete2", "demote", "demoteall", "disappearing", "fakemsg", "foreigners", "gcname", "ginfo", "goodbye", "gpp", "gstatus", "hidetag", "kgc", "link", "listactive", "listonline", "liststicker", "meta", "ngc", "open", "pin", "pinchat", "pinm", "poll", "promote", "promoteall", "reject-all", "remove", "removebadword", "requests", "resetwarn", "retrieve", "revoke", "setgoodbye", "setgroupdesc", "setgroupname", "setgrouprestrict", "settheme", "setwallpaper", "setwarncount", "setwelcome", "stickeraudio", "tagadmins", "tagall", "trustlink", "trustlist", "unblockgc", "unpinchat", "untrustlink", "upx", "vote", "vvx", "wabot", "warn", "warncount", "welcome", "xkill"], "AI": ["aicode", "bard", "blackbox", "chat", "claude", "codegen", "darkgpt", "deepseek", "gemini", "gpt", "groq", "imagine", "nyxai", "nyximagine", "ocr", "quillbot", "remini", "richtest", "sora", "transcribe", "vision"], "DOWNLOADER": ["aio", "alldl", "apk", "applemusic", "bilibili", "capcut", "douyin", "fbdl", "gdrive", "gitclone", "igdl", "image", "mediafire", "mega", "mix", "npmdl", "pinterest", "play", "sfile", "shazam", "snackvideo", "soundcloud", "spotify", "terabox", "threads", "tikaudio", "tikdl", "ttimg", "twtdl", "upload", "video", "videy", "yt", "ytmp3", "ytmp4", "yts"], "EDITING": ["brat", "canvas", "emix", "hitler", "imgedit", "iqc", "logogen", "negro", "rc", "removebg", "rip", "shit", "sticker", "take", "toanime", "tobugil", "tofigure", "toghibli", "togif", "toimg", "tomp4", "trash", "trigger", "tts", "wanted", "wasted"], "LOGOS": ["1917text", "advancedglow", "bearlogo", "blackpinklogo", "blackpinkstyle", "cartoonstyle", "cloudtext", "colorfulneon", "erasertext", "galaxylogo", "galaxytext", "glitchtext", "glossysilver", "glowingtext", "gradientlogo", "gradienttext", "greenneon", "hackerneon", "lighteffect", "luxurygold", "makingneon", "multicolored", "neonglitch", "papercut", "pixelglitch", "summerbeach", "texteffect", "typography", "underwater", "writetext"], "ANIME": ["animehug", "blush", "husbando", "kitsune", "maid", "miko", "neko", "oppai", "pat", "shinobu", "smug", "uniform", "waifu"], "TOOLS": ["amsend", "amverify", "base64", "base64decode", "bratvid", "cat", "catbox", "cdnwa", "checkhost", "crm", "crm-cmd", "crm-snip", "fontsearch", "inspectweb", "memory", "npminfo", "nyxweather", "password", "phishcheck", "qr", "readqr", "run", "screenshot", "shorten", "stt", "subdomain", "telesticker", "tinyurl", "tomp3", "trackip", "triggerupdate", "tthashtag", "web2zip"], "REACTIONS": ["fuck", "hug", "kiss", "slap"], "CODING": ["carbon", "cloneweb", "cw", "encrypt", "run-c", "run-c++", "run-java", "run-js", "run-py", "runjs"], "SEARCH": ["aisong", "amfinder", "github", "google", "lyrics", "movie", "npm", "pinstalk", "robloxstalk", "song", "stickersearch", "ttstalk", "twstalk", "wallpaper", "wiki", "ytstalk"], "GAMES": ["chess", "coinflip", "dice", "games", "runner", "ttt"], "SPORTS": ["fixtures", "livescore", "results", "table"]};
 
-// NSFW is intentionally displayed restricted in the full menu (existing policy).
-const NSFW_WHITELIST = ['xvideo'];
-// Display-name overrides kept from the previous menu (user-facing naming).
-const DISPLAY = { NSFW: '+18 MENU' };
-
+function greeting() {
+  const h = new Date().getHours();
+  return h < 12 ? 'good morning' : h < 17 ? 'good afternoon' : 'good evening';
+}
 export default {
   name: 'fullmenu',
-  aliases: ['allmenu', 'commandslist', 'allcommands', 'fullcmds', 'fcmds', 'fm'],
-  description: 'Displays the full bot command menu by category',
+  aliases: ['allmenu', 'commands'],
+  description: 'Full menu, commands one per line per category',
   run: async (context) => {
-    const { client, m, mode, prefix } = context;
-    await client.sendMessage(m.chat, { react: { text: '👑', key: m.reactKey } });
-
-    const senderName = m.pushName || m.sender.split('@')[0].split(':')[0];
-    const { categories, total } = await getCommandCategories();
-
-    const parts = [
-      `${ICON.menu} *${BRAND.upper} · FULL MENU*`,
-      rule(),
-      `Hello, *${senderName}* — ${timeGreeting().toLowerCase()}.`,
-      ...menuHead({ senderName, prefix, mode, totalCommands: total }),
-      rule()
+    const { client, m, prefix } = context;
+    const botName = 'ADEZ XMD';
+    const pushname = m.pushName || 'xmd';
+    const total = Object.values(CATEGORIES).reduce((s, c) => s + c.length, 0);
+    const time = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    const lines = [
+      `👑 *${botName} · FULL MENU*`, '━━━━━━━━━━',
+      `Hello, *${pushname}* — ${greeting()}.`, '',
+      `🤖 *Bot:* ${botName}`, `⌨️ *Prefix:* ${prefix || '.'}`,
+      `📦 *Commands:* ${total}`, '━━━━━━━━━━', ''
     ];
-
-    let shown = 0;
-    for (const cat of categories) {
-      let commands = cat.commands;
-      if (cat.name === 'NSFW') commands = commands.filter(c => NSFW_WHITELIST.includes(c));
-      if (!commands.length && cat.name !== 'NSFW') continue;
-      const display = DISPLAY[cat.name] || cat.name;
-      parts.push(sectionRaw(`${display} (${commands.length})`));
-      parts.push(commandList(commands, { perLine: 3 }).join('\n'));
-      parts.push('');
-      shown += commands.length;
+    for (const [category, commands] of Object.entries(CATEGORIES)) {
+      lines.push(`*▸ ${category} (${commands.length})*`);
+      for (const cmd of commands) lines.push(`• *${cmd}*`);
+      lines.push('');
     }
-
-    parts.push(rule());
-    parts.push(footer(BRAND.taglines.menu));
-    const menuText = parts.join('\n');
-
-    await client.sendMessage(m.chat, {
-      text: menuText,
-      contextInfo: { mentionedJid: [m.sender] }
-    });
-
-    const device = await getDeviceMode();
-
-    if (device === 'ios') {
-      await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-      return;
-    }
-
-    try {
-      const btnV2 = new ButtonV2(client);
-      btnV2.setBody(
-        `${ICON.menu} *${BRAND.upper} · QUICK NAV*
-` + rule() + '\n' +
-        `Tap a category to jump straight to it.`
-      )
-          .setFooter(footer('', { withTime: false }))
-          .addButton('General', `${prefix}generalmenu`)
-          .addButton('Settings', `${prefix}settingsmenu`)
-          .addButton('Groups', `${prefix}groupmenu`);
-      await btnV2.send(m.chat, { userJid: client.user?.id || '', mentions: [m.sender] });
-      await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-    } catch {
-      await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-    }
+    lines.push('━━━━━━━━━━', `👑 *${botName}* · Fast · Powerful · Reliable · ${time}`);
+    await client.sendMessage(m.chat, { text: lines.join('\n') }, { quoted: m });
   }
 };
