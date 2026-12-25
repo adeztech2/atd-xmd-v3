@@ -31,14 +31,28 @@ async function getMix(link) {
   if (!data.title) throw new Error('Mix not found');
   return format(data);
 }
+async function compress(buf) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mixc-'));
+  try {
+    const input = path.join(dir, 'in.mp3');
+    const output = path.join(dir, 'out.mp3');
+    fs.writeFileSync(input, buf);
+    // 64k mono keeps long mixes under WhatsApp document limits
+    await exec('ffmpeg', ['-y', '-v', 'error', '-i', input, '-vn', '-ac', '1', '-b:a', '64k', output],
+      { timeout: 300000 });
+    return fs.readFileSync(output);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
 async function downloadMix(link) {
   const mix = await getMix(link);
   if (mix.canDownload) {
     const res = await fetch(mix.downloadUrl, { signal: AbortSignal.timeout(300000) });
     if (!res.ok) throw new Error(`Download failed ${res.status}`);
-    const buf = Buffer.from(await res.arrayBuffer());
-    if (buf.length > 60 * 1024 * 1024) throw new Error('Mix too large (over 60MB)');
-    return { buf, title: mix.title };
+    let buf = Buffer.from(await res.arrayBuffer());
+    if (buf.length > 60 * 1024 * 1024) buf = await compress(buf);
+    return { buf, title: mix.title, document: buf.length > 16 * 1024 * 1024 };
   }
   // Fallback yt-dlp for non-downloadable mixes
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mix-'));
@@ -60,7 +74,9 @@ async function downloadMix(link) {
     const file = fs.readdirSync(dir).map(f => path.join(dir, f))
       .find(f => /\.(mp3|m4a|opus)$/i.test(f));
     if (!file) throw new Error('downloaded file not found');
-    return { buf: fs.readFileSync(file), title: mix.title };
+    let buf = fs.readFileSync(file);
+    if (buf.length > 60 * 1024 * 1024) buf = await compress(buf);
+    return { buf, title: mix.title, document: buf.length > 16 * 1024 * 1024 };
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -81,11 +97,18 @@ export default {
     try {
       if (linkMatch) {
         await client.sendMessage(m.chat, { text: '⬇️ Downloading mix, wait...' }, { quoted: m });
-        const { buf, title } = await downloadMix(linkMatch[0]);
-        await client.sendMessage(m.chat, {
-          audio: buf, mimetype: 'audio/mpeg',
-          fileName: `${title.replace(/[^\w\- ]+/g, '').slice(0, 60) || 'mix'}.mp3`
-        }, { quoted: m });
+        const { buf, title, document } = await downloadMix(linkMatch[0]);
+        const fileName = `${title.replace(/[^\w\- ]+/g, '').slice(0, 60) || 'mix'}.mp3`;
+        if (document) {
+          await client.sendMessage(m.chat, {
+            document: buf, mimetype: 'audio/mpeg', fileName,
+            caption: `🎧 ${title}`
+          }, { quoted: m });
+        } else {
+          await client.sendMessage(m.chat, {
+            audio: buf, mimetype: 'audio/mpeg', fileName
+          }, { quoted: m });
+        }
       } else {
         const results = await searchMixes(text);
         if (!results.length) throw new Error(`no mixes found for "${text}"`);
