@@ -26,6 +26,35 @@ function sameLinkedDevice(a, b) {
     } catch { return false; }
 }
 
+
+// Repair double-encoded buffers from pair sites that JSON.parse creds.json
+// then re-encode with BufferJSON.replacer (bytes become base64-of-base64).
+function repairBuffers(value) {
+    if (Array.isArray(value)) return value.map(repairBuffers);
+    if (value && typeof value === 'object') {
+        if (value.type === 'Buffer' && typeof value.data === 'string') {
+            let data = value.data;
+            // unwrap nested Buffer JSON
+            try {
+                const inner = JSON.parse(Buffer.from(data, 'base64').toString('utf8'));
+                if (inner && inner.type === 'Buffer' && typeof inner.data === 'string') data = inner.data;
+            } catch {}
+            // double-encoded: data decodes to canonical base64 text
+            try {
+                const decoded = Buffer.from(data, 'base64').toString('utf8');
+                if (/^[A-Za-z0-9+/=]+$/.test(decoded) && Buffer.from(decoded, 'base64').toString('base64') === decoded) {
+                    data = decoded;
+                }
+            } catch {}
+            return { type: 'Buffer', data };
+        }
+        const out = {};
+        for (const [k, v] of Object.entries(value)) out[k] = repairBuffers(v);
+        return out;
+    }
+    return value;
+}
+
 let _keptLiveSessionLogged = false;
 function liveSessionOnDisk(credsPath, incomingCreds) {
     try {
@@ -171,7 +200,7 @@ async function authenticationn() {
                 } catch {}
             }
             if (written === 0 || !fs.existsSync(credsPath)) {
-                fs.writeFileSync(credsPath, credsText, 'utf8');
+                fs.writeFileSync(credsPath, JSON.stringify(repairBuffers(credsObj)), 'utf8');
             }
             console.log('✅ Session Successfully loaded');
             return;
@@ -183,7 +212,7 @@ async function authenticationn() {
         }
         if (liveSessionOnDisk(credsPath, parsed)) return;
 
-        fs.writeFileSync(credsPath, decodedText, 'utf8');
+        fs.writeFileSync(credsPath, JSON.stringify(repairBuffers(parsed)), 'utf8');
         console.log('✅ Session Successfully loaded');
     } catch (e) {
         console.log('❌ Wrong session — ' + e.message);
