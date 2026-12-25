@@ -67,12 +67,12 @@ const tapBtn = menuMsg.nativeFlow.buttons[0];
 assert.strictEqual(tapBtn.type, 'single_select');
 assert.strictEqual(tapBtn.title, 'TAP HERE');
 const rows = tapBtn.sections[0].rows;
-assert(rows.some((r) => r.id === '.menu general'));
+assert(rows.some((r) => r.id === '.menu main'));
 assert(rows.some((r) => r.id === '.menu group'));
-// .menu general -> names-only table with picture caption
+// .menu main -> names-only table with picture caption
 sent.length = 0;
-await handle(msg('.menu general', '254700000015@s.whatsapp.net'));
-assert(sent[0].content.caption.includes('「 GENERAL 」'));
+await handle(msg('.menu main', '254700000015@s.whatsapp.net'));
+assert(sent[0].content.caption.includes('「 MAIN 」'));
 assert(sent[0].content.caption.includes('.ping'));
 console.log('✅ menu: one picture message + TAP HERE categories + names-only');
 
