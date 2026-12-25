@@ -41,7 +41,7 @@ const registerCategoryHandler = async (client, m, pict, categories) => {
     // engine (batch-safe, LID-aware, deduped, expiring, never silently fails).
     await openMenuSession(client, m, {
         ttlMs: 600000,
-        render: () => ({ image: pict }),
+        render: () => ({}),
         onSelect: async (selectedId, ctx) => {
             if (!selectedId?.startsWith('menu_cat_')) return null;
             const catName = selectedId.replace('menu_cat_', '');
@@ -73,7 +73,7 @@ export default {
         // Menu image rotation: one approved brand image per .menu execution,
         // never repeating the immediately previous one (see lib/menuImage.js).
         // The permanent bot logo (context.pict) stays untouched everywhere else.
-        const menuPict = getRandomMenuPict(pict);
+        const menuPict = null; // bot picture removed
 
         await client.sendMessage(m.chat, { react: { text: '👑', key: m.key } });
 
@@ -313,42 +313,18 @@ Text after "${commandName}" was ignored.
             const btnV2 = new ButtonV2(client);
             btnV2.setBody(menuText)
                .setFooter(footer(''))
-               .setThumbnail(menuPict)
                .addButton('𝐅𝐮𝐥𝐥𝐌𝐞𝐧𝐮', `${prefix}fullmenu`)
                .addButton('𝐒𝐞𝐭𝐭𝐢𝐧𝐠𝐬', `${prefix}settings`)
                .addButton('𝐃𝐞𝐯𝐞𝐥𝐨𝐩𝐞𝐫', `${prefix}dev`)
-               .setContextInfo({
-                   externalAdReply: {
-                       title: '📢 WhatsApp Channel',
-                       body: BRAND.tagline,
-                       mediaType: 1,
-                       thumbnail: menuPict,
-                       mediaUrl: CHANNEL_URL,
-                       sourceUrl: CHANNEL_URL,
-                       showAdAttribution: false,
-                       renderLargerThumbnail: true
-                   }
-               });
             await btnV2.send(m.chat, { userJid: client.user.id, mentions: [m.sender] });
         } catch {
             try {
                 const msg = generateWAMessageFromContent(m.chat, proto.Message.fromObject({
                     interactiveMessage: {
                         body: { text: menuText },
-                        footer: { text: footer('') },
+                        footer: { text: 'ᴡʜᴀᴛꜱᴀᴘᴘ ʙᴏᴛ • ᴀᴅᴇᴢ xᴍᴅ' },
                         header: { hasMediaAttachment: false },
-                        contextInfo: {
-                            mentionedJid: [m.sender],
-                            externalAdReply: {
-                                title: botname || BRAND.name,
-                                body: BRAND.tagline,
-                                mediaType: 1,
-                                thumbnail: menuPict,
-                                mediaUrl: '',
-                                sourceUrl: BRAND.repo,
-                                showAdAttribution: false,
-                                renderLargerThumbnail: true }
-                        },
+                        contextInfo: { mentionedJid: [m.sender] },
                         nativeFlowMessage: {
                             messageVersion: 1,
                             buttons: [
@@ -371,7 +347,7 @@ Text after "${commandName}" was ignored.
                                 {
                                     name: 'single_select',
                                     buttonParamsJson: JSON.stringify({
-                                        title: 'Browse Commands',
+                                        title: 'TAP HERE',
                                         sections: sections
                                     })
                                 }
