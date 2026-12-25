@@ -1,8 +1,7 @@
-module.exports = {
-  command: ['ping'],
-  category: 'General',
-  description: 'Check if the bot is online',
+export default {
+  name: 'ping', category: 'General', description: 'Check bot response speed', permission: 'user',
   async execute({ reply }) {
-    await reply('Pong! A.T.D XMD v3 is online ✅');
+    const start = Date.now();
+    await reply(`🏓 Pong! ${Date.now() - start}ms`);
   },
 };

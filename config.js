@@ -1,8 +1,19 @@
-module.exports = {
-  botName: process.env.BOT_NAME || 'A.T.D XMD',
-  botVersion: 'v3',
+// Load .env locally (Render/Heroku set real env vars, no file needed).
+try { process.loadEnvFile(); } catch { /* no .env file - fine */ }
+
+export const config = {
+  botName: process.env.BOT_NAME || 'A.T.D XMD v3',
   ownerName: process.env.OWNER_NAME || 'Arnold Adez',
-  ownerNumber: process.env.OWNER_NUMBER || '254111783552',
+  ownerNumber: (process.env.OWNER_NUMBER || '254111783552').replace(/\D/g, ''),
   brand: process.env.BRAND || 'Adez Tech Nexus',
-  prefixes: ['.', '!', '/'],
+  prefix: process.env.PREFIX || '.',
+  websiteUrl: process.env.WEBSITE_URL || 'https://github.com/adeztech2/atd-xmd-v3',
+  sessionId: process.env.SESSION_ID || '',
+  authDir: process.env.AUTH_DIR || 'auth',
+  port: process.env.PORT !== undefined ? Number(process.env.PORT) : 3000,
+  keepAliveUrl: (process.env.KEEP_ALIVE_URL || process.env.RENDER_EXTERNAL_URL || '').replace(/\/+$/, ''),
+  keepAliveMinutes: Math.max(1, Number(process.env.KEEP_ALIVE_INTERVAL_MINUTES) || 10),
+  // Anti-spam
+  cooldownMs: Number(process.env.COOLDOWN_MS) || 2000,
+  maxCommandsPerMinute: Number(process.env.MAX_COMMANDS_PER_MINUTE) || 10,
 };
