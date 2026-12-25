@@ -56,16 +56,25 @@ await handle(msg('.kick @254700000002', '254700000004@s.whatsapp.net'));
 assert(sent.at(-1).content.text.includes('admins only'));
 console.log('✅ handler permissions + .ping');
 
-// Buttons: .menu sends quick replies + separate URL button; tap + number fallback
+// Menu: ONE message, picture header + caption + TAP HERE categories
 sent.length = 0;
 await handle(msg('.menu', '254700000005@s.whatsapp.net'));
-const qr = sent[0].content.interactive.nativeFlow.buttons;
-assert.deepStrictEqual(qr.map((b) => b.id), ['.ping', '.alive', '.menu']);
-assert(sent[0].content.interactive.body.includes('1.'));
-const cta = sent[1].content.interactive.nativeFlow.buttons[0];
-assert.strictEqual(cta.type, 'cta_url');
-assert(cta.url.startsWith('https://'));
-console.log('✅ button menu: quick replies + URL button + numbered fallback');
+assert.strictEqual(sent.length, 1);
+const menuMsg = sent[0].content.interactive;
+assert(Buffer.isBuffer(menuMsg.header.image) && menuMsg.header.image.length > 1000);
+assert(menuMsg.body.includes('TOTAL PLUGINS'));
+const tapBtn = menuMsg.nativeFlow.buttons[0];
+assert.strictEqual(tapBtn.type, 'single_select');
+assert.strictEqual(tapBtn.title, 'TAP HERE 👇');
+const rows = tapBtn.sections[0].rows;
+assert(rows.some((r) => r.id === '.menu general'));
+assert(rows.some((r) => r.id === '.menu group'));
+// .menu general -> names-only table with picture caption
+sent.length = 0;
+await handle(msg('.menu general', '254700000015@s.whatsapp.net'));
+assert(sent[0].content.caption.includes('「 GENERAL 」'));
+assert(sent[0].content.caption.includes('.ping'));
+console.log('✅ menu: one picture message + TAP HERE categories + names-only');
 
 // Simulated button tap (templateButtonReplyMessage with id .ping)
 sent.length = 0;
