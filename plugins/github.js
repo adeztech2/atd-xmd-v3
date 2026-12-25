@@ -121,10 +121,6 @@ export default [
     const text = Buffer.from(data.content, 'base64').toString('utf8');
     await ctx.reply(`📖 *README*\n\n${text.slice(0, 1500)}`);
   }),
-  cmd('gitclone', 'Clone URLs', async (ctx) => {
-    const repo = repoArg(ctx);
-    await ctx.reply(`📥 *${repo}*\nHTTPS: https://github.com/${repo}.git\nSSH: git@github.com:${repo}.git\nZIP: .gitzip ${repo}`);
-  }),
   cmd('gittrending', 'Trending repos today', async ({ reply }) => {
     const since = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
     const data = await api(`search/repositories?q=created:>${since}&sort=stars&per_page=10`);

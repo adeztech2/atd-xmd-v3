@@ -12,25 +12,6 @@ async function quotedMedia(sock, msg) {
 }
 
 export default [
-  { name: 'ai', aliases: ['gpt'], category: 'Tools', permission: 'user', description: 'Ask AI',
-    async execute({ query, reply }) {
-      if (!query) return reply(`❌ Usage: ${config.prefix}ai [question]`);
-      const apiKey = process.env.AI_API_KEY || process.env.OPENAI_API_KEY;
-      if (!apiKey) return reply('❌ AI_API_KEY is not set in .env');
-      try {
-        const base = (process.env.AI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, '');
-        const res = await fetch(`${base}/chat/completions`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-          body: JSON.stringify({ model: process.env.AI_MODEL || 'gpt-4o-mini',
-            messages: [{ role: 'user', content: query }], max_tokens: 500 }),
-          signal: AbortSignal.timeout(30000),
-        });
-        if (!res.ok) throw new Error(`AI API ${res.status}`);
-        const data = await res.json();
-        await reply(data.choices?.[0]?.message?.content?.trim() || '❌ Empty AI reply');
-      } catch (e) { await reply(`❌ AI failed: ${e.message}`); }
-    } },
   { name: 'sticker', aliases: ['s'], category: 'Tools', permission: 'user', description: 'Image to sticker (reply to image)',
     async execute({ sock, jid, msg, reply }) {
       try {
