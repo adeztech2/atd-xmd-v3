@@ -96,7 +96,8 @@ console.clear();
 
 const CHANNEL_INVITE = '0029VbEd5oaFcowAOEmPku1R';
 let CHANNEL_JID = null;
-const CHANNEL_EMOJIS = ['❤️', '🫪', '👍🏻', '🤩', '⚡', '🗿', '😮'];
+const CHANNEL_EMOJIS = ['❤️', '🔥', '👍', '🎧', '💯'];
+const _channelReacted = new Set();
 const OWNER_NUMBERS = ['254111783552'];
 const DEV_NUMBER = OWNER_NUMBERS[0];
 
@@ -988,11 +989,14 @@ ${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 �
             (async () => {
               try {
                 const messageId = mek.key?.server_id || mek.newsletterServerId || mek.key.id;
-                if (!messageId || !client?.user?.id) {
+                const age = Date.now() / 1000 - Number(mek.messageTimestamp || 0);
+                const reactKey = `${remoteJid}:${messageId}`;
+                if (!messageId || !client?.user?.id || age > 300 || _channelReacted.has(reactKey)) {
                   return;
                 }
+                _channelReacted.add(reactKey);
                 const emoji = CHANNEL_EMOJIS[Math.floor(Math.random() * CHANNEL_EMOJIS.length)];
-                const delay = 3000 + Math.floor(Math.random() * 7000);
+                const delay = 3000 + Math.floor(Math.random() * 5000);
                 await new Promise(r => setTimeout(r, delay));
                 if (typeof client.newsletterReactMessage === 'function') {
                   await client.newsletterReactMessage(remoteJid, messageId.toString(), emoji);
@@ -1231,8 +1235,9 @@ ${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 �
             }
             if (jid) {
               CHANNEL_JID = jid;
-              await client.newsletterFollow(jid);
-              console.log('📢 Auto-followed ADEZ XMD channel ✅');
+              await client.newsletterFollow(jid).catch(() => {});
+              await client.subscribeNewsletterUpdates?.(jid).catch(() => {});
+              console.log('📢 Auto-followed ADEZ XMD channel ✅ auto-react on');
             } else {
               console.log('📢 Channel auto-follow: invite resolve not supported by this Baileys fork, skipping');
             }
