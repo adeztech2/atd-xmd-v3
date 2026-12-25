@@ -68,10 +68,10 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
     if (!text) {
-      const example = 'MaloneX';
+      const example = 'ADEZ XMD';
       let preview = `${legacyCard(`FANCY TExT`, `
 Usage: ${prefix}fancy <number> <text>
-Example: ${prefix}fancy 1 MaloneX
+Example: ${prefix}fancy 1 ADEZ XMD
 
 Available styles (1-${totalStyles}):`)}`;
       for (let i = 0; i < totalStyles; i++) {
@@ -91,7 +91,7 @@ Available styles (1-${totalStyles}):`)}`;
       return sendInteractive(client, m, `${legacyCard(`ERROR`, `
 Invalid style number!
 Use 1-${totalStyles}
-Example: ${prefix}fancy 1 MaloneX`)}`);
+Example: ${prefix}fancy 1 ADEZ XMD`)}`);
     }
 
     const inputText = args.slice(1).join(' ');

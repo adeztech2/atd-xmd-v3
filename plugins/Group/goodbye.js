@@ -63,7 +63,7 @@ Reset: *${prefix}setgoodbye reset*`);
             }
         } catch (error) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            console.error('MaloneX: Error in goodbye.js:', error);
+            console.error('ADEZ XMD: Error in goodbye.js:', error);
             await client.sendMessage(m.chat, { text: fmt(`Something crashed. Error: ${error.message}`) });
         }
     });

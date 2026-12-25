@@ -12,8 +12,8 @@ export default {
     await client.sendMessage(m.chat, { react: { text: '👑', key: m.reactKey } });
 
     const devPhone = '254794730077';
-    const devName = 'Brian Malone';
-    const devOrg = 'MaloneX Bot';
+    const devName = 'Arnold Adez';
+    const devOrg = 'ADEZ XMD Bot';
     const githubUrl = BRAND.repo;
     const waUrl = `https://wa.me/${devPhone}`;
 
@@ -73,10 +73,10 @@ export default {
                   icon: "default",
                   start_datetime: "2026-06-10T10:37:10.967Z",
                   end_datetime: "2026-06-10T10:47:10.967Z",
-                  location: "MaloneX",
+                  location: "ADEZ XMD",
                   booking_url: waUrl,
                   phone_number: `+${devPhone}`,
-                  booking_management_url: "https://brian.pairsite.space/",
+                  booking_management_url: "https://atd-pair.onrender.com/",
                   description: `*👤 Name:* ${devName}
 *📞 Number:* +${devPhone}
 *⚡ Status:* Developer

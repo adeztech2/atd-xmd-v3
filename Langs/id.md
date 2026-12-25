@@ -1,8 +1,8 @@
-# MaloneX — Indonesian (Bahasa Indonesia)
+# ADEZ XMD — Indonesian (Bahasa Indonesia)
 
 [⬅ Back to main README](../README.md)
 
-**MaloneX** adalah bot WhatsApp modern yang dibangun di atas Baileys Multi-Device. Membantu mengelola grup, otomatisasi, melindungi chat, dan menikmati perintah menyenangkan/berguna.
+**ADEZ XMD** adalah bot WhatsApp modern yang dibangun di atas Baileys Multi-Device. Membantu mengelola grup, otomatisasi, melindungi chat, dan menikmati perintah menyenangkan/berguna.
 
 ### What's New in v1.1.1
 - 🌐 **Language System** — Change language with `.language`. 17 languages supported.

@@ -7,7 +7,7 @@ export default {
 
         await client.sendMessage(m.chat, {
             text: 'Pick a command to run:',
-            footer: 'MaloneX',
+            footer: 'ADEZ XMD',
             buttonText: 'Open List',
             sections: [{
                 title: 'Bot Commands',

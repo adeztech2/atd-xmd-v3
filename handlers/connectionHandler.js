@@ -10,7 +10,7 @@ import { isToxicHosting } from '../lib/hostPlatform.js';
 import { buildUpdateReport } from '../lib/updateVerify.js';
 import { BRAND, rule, row, footer } from '../lib/brand.js';
 
-const botName = process.env.BOTNAME || "MaloneX";
+const botName = process.env.BOTNAME || "ADEZ XMD";
 let hasSentStartMessage = false;
 
 const RECHECK_INTERVAL_MS = 20 * 60 * 1000;
@@ -73,7 +73,7 @@ async function runTrialCheck(socket, userId, botJid) {
             '',
             '💳 Renew at *hosting.nyxtech.web.id* to keep using the bot.',
             '',
-            '_MaloneX-Hosting_'
+            '_ADEZ-XMD-Hosting_'
           ].join('\n')
         });
     } catch {}
@@ -149,13 +149,13 @@ async function connectionHandler(socket, connectionUpdate, reconnect) {
             text: [
               '*Bot Subscription Expired*',
               '',
-              'Your MaloneX bot subscription has expired!',
+              'Your ADEZ XMD bot subscription has expired!',
               '',
               'This bot will be permanently deleted in 24 hours unless you renew.',
               '',
               'Renew now at: hosting.nyxtech.web.id',
               '',
-              '- MaloneX Hosting'
+              '- ADEZ XMD Hosting'
             ].join('\n')
           });
         } catch {}

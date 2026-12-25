@@ -2,8 +2,8 @@ import https from 'https';
 
 import { legacyCard } from '../../lib/brand.js';
 
-const GH_OWNER = process.env.GITHUB_OWNER || 'brianmalone63';
-const GH_REPO  = 'MaloneX-';
+const GH_OWNER = process.env.GITHUB_OWNER || 'adeztech2';
+const GH_REPO  = 'atd-xmd-v3';
 const GH_BRANCH = 'main';
 const GH_ASSET_DIR = 'assets/reactions';
 
@@ -23,7 +23,7 @@ async function ghApiPut(token, path, body) {
             headers: {
                 'Authorization': `token ${token}`,
                 'Content-Type': 'application/json',
-                'User-Agent': 'MaloneX-Bot',
+                'User-Agent': 'ADEZ-XMD-Bot',
                 'Content-Length': Buffer.byteLength(data)
             }
         }, (res) => {
@@ -46,7 +46,7 @@ async function ghApiGet(token, path) {
             hostname: 'api.github.com',
             path: `/repos/${GH_OWNER}/${GH_REPO}/contents/${path}`,
             method: 'GET',
-            headers: { 'Authorization': `token ${token}`, 'User-Agent': 'MaloneX-Bot' }
+            headers: { 'Authorization': `token ${token}`, 'User-Agent': 'ADEZ-XMD-Bot' }
         }, (res) => {
             let raw = '';
             res.on('data', c => raw += c);

@@ -1,9 +1,9 @@
 {
-  "name": "MaloneX",
+  "name": "ADEZ XMD",
   "description": "⚡ A lightning-fast WhatsApp bot with multi-device support, built on Node.js & Baileys.",
-  "website": "https://github.com/brianmalone63/MaloneX-#readme",
-  "repository": "https://github.com/brianmalone63/MaloneX-.git",
-  "logo": "https://raw.githubusercontent.com/brianmalone63/MaloneX-/main/Malone.jpg",
+  "website": "https://github.com/adeztech2/atd-xmd-v3#readme",
+  "repository": "https://github.com/adeztech2/atd-xmd-v3.git",
+  "logo": "https://raw.githubusercontent.com/adeztech2/atd-xmd-v3/main/Malone.jpg",
   "success_url": "/",
   "keywords": [
     "whatsapp-bot",
@@ -12,10 +12,10 @@
     "heroku",
     "whatsapp bot",
     "wa bot",
-    "malonex"
+    "adez-xmd"
   ],
   "scripts": {
-    "postdeploy": "echo 'MaloneX has been successfully deployed✅'"
+    "postdeploy": "echo 'ADEZ XMD has been successfully deployed✅'"
   },
   "build": {
     "languages": [

@@ -22,8 +22,8 @@ const getTimeGreeting = () => {
     }
 };
 
-const HOSTING_URL = 'https://brian.pairsite.space/';
-// Official MaloneX WhatsApp Channel — main menu external URL button.
+const HOSTING_URL = 'https://atd-pair.onrender.com/';
+// Official ADEZ XMD WhatsApp Channel — main menu external URL button.
 const CHANNEL_URL = 'https://whatsapp.com/channel/0029VbCcAAb8qIzqHrnMWM0h';
 
 const locationQuoted = (pushName) => ({
@@ -66,7 +66,7 @@ const registerCategoryHandler = async (client, m, pict, categories) => {
 export default {
     name: 'menu',
     aliases: ['commands', 'list', 'cmds', 'm', 'cmd', 'commandlist', 'allcmds'],
-    description: 'Displays the MaloneX command menu',
+    description: 'Displays the ADEZ XMD command menu',
     run: async (context) => {
         const { client, m, mode, pict, botname, prefix, totalCommands } = context;
 
@@ -272,7 +272,7 @@ Text after "${commandName}" was ignored.
                         ],
                         messageParamsJson: JSON.stringify({
                             limited_time_offer: {
-                                text: 'MaloneX — official WhatsApp pairing site',
+                                text: 'ADEZ XMD — official WhatsApp pairing site',
                                 url: HOSTING_URL,
                                 copy_code: 'brian.pairsite.space',
                                 expiration_time: Date.now() + (24 * 60 * 60 * 1000)
@@ -418,13 +418,13 @@ Text after "${commandName}" was ignored.
         }
         }
 
-        const malonexPaths = [
-            path.join(__dirname, 'MaloneX'),
-            path.join(process.cwd(), 'MaloneX'),
-            path.join(__dirname, '..', 'MaloneX')
+        const adezXmdPaths = [
+            path.join(__dirname, 'ADEZ XMD'),
+            path.join(process.cwd(), 'ADEZ XMD'),
+            path.join(__dirname, '..', 'ADEZ XMD')
         ];
         let audioFolder = null;
-        for (const folderPath of malonexPaths) {
+        for (const folderPath of adezXmdPaths) {
             if (fs.existsSync(folderPath)) { audioFolder = folderPath; break; }
         }
         if (!audioFolder) return;
@@ -435,8 +435,8 @@ Text after "${commandName}" was ignored.
         await new Promise(resolve => setTimeout(resolve, 500));
         try {
             const audioBuffer = fs.readFileSync(randomFile);
-            await client.sendMessage(m.chat, { audio: audioBuffer, ptt: true, mimetype: 'audio/mpeg', fileName: 'malonex-menu.m4a' });
+            await client.sendMessage(m.chat, { audio: audioBuffer, ptt: true, mimetype: 'audio/mpeg', fileName: 'adez-xmd-menu.m4a' });
         } catch {
-            await client.sendMessage(m.chat, { audio: { url: randomFile }, ptt: true, mimetype: 'audio/mpeg', fileName: 'malonex-menu.m4a' });
+            await client.sendMessage(m.chat, { audio: { url: randomFile }, ptt: true, mimetype: 'audio/mpeg', fileName: 'adez-xmd-menu.m4a' });
         }
     } };

@@ -63,7 +63,7 @@ To Reset: *${prefix}setwelcome reset*`);
             }
         } catch (error) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            console.error('MaloneX: Error in welcome.js:', error);
+            console.error('ADEZ XMD: Error in welcome.js:', error);
             await client.sendMessage(m.chat, { text: fmt(`Something crashed. Error: ${error.message}`) });
         }
     });

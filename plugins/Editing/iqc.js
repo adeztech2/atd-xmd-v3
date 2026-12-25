@@ -19,7 +19,7 @@ export default {
         if (!text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`IQC`, `What am i, a mind reader?
-@`)}` + m.sender.split('@')[0] + '! you forgot the text, genius.\nExample: ' + prefix + invoked + ' Hello MaloneX\n> 👑 *MaloneX*', { mentions: [m.sender] });
+@`)}` + m.sender.split('@')[0] + '! you forgot the text, genius.\nExample: ' + prefix + invoked + ' Hello ADEZ XMD\n> 👑 *ADEZ XMD*', { mentions: [m.sender] });
         }
 
         try {

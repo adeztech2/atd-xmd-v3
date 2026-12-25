@@ -52,7 +52,7 @@ export default async (context) => {
         response += `Antigroupstatus: ${mode(groupSettings.antigroupstatus)}
 `;
         response += `━━━━━━━━━━
-> 👑 *MaloneX*`;
+> 👑 *ADEZ XMD*`;
 
         await sendInteractive(client, m, response);
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });

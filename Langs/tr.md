@@ -1,8 +1,8 @@
-# MaloneX — Turkish (Türkçe)
+# ADEZ XMD — Turkish (Türkçe)
 
 [⬅ Back to main README](../README.md)
 
-**MaloneX** Baileys Multi-Device üzerine inşa edilmiş modern bir WhatsApp botudur. Grup yönetimi, otomasyon, sohbet koruması ve eğlenceli/kullanışlı komutlar sunar.
+**ADEZ XMD** Baileys Multi-Device üzerine inşa edilmiş modern bir WhatsApp botudur. Grup yönetimi, otomasyon, sohbet koruması ve eğlenceli/kullanışlı komutlar sunar.
 
 ### What's New in v1.1.1
 - 🌐 **Language System** — Change language with `.language`. 17 languages supported.

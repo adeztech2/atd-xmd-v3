@@ -1,8 +1,8 @@
-# MaloneX — Arabic (العربية)
+# ADEZ XMD — Arabic (العربية)
 
 [⬅ Back to main README](../README.md)
 
-**MaloneX** بوت واتساب حديث مبني على Baileys Multi-Device. يساعدك في إدارة المجموعات وأتمتة المهام وحماية الدردشات والاستمتاع بأوامر ممتعة ومفيدة.
+**ADEZ XMD** بوت واتساب حديث مبني على Baileys Multi-Device. يساعدك في إدارة المجموعات وأتمتة المهام وحماية الدردشات والاستمتاع بأوامر ممتعة ومفيدة.
 
 ### What's New in v1.1.1
 - 🌐 **Language System** — Change language with `.language`. 17 languages supported.

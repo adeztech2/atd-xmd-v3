@@ -1,8 +1,8 @@
-# MaloneX — Swahili (Kiswahili)
+# ADEZ XMD — Swahili (Kiswahili)
 
 [⬅ Back to main README](../README.md)
 
-**MaloneX** ni bot ya WhatsApp iliyojengwa kwa kutumia Baileys Multi-Device. Inasaidia kudhibiti vikundi, kufanya kazi kiotomatiki, kulinda mazungumzo, na kufurahia amri mbalimbali za burudani na zana.
+**ADEZ XMD** ni bot ya WhatsApp iliyojengwa kwa kutumia Baileys Multi-Device. Inasaidia kudhibiti vikundi, kufanya kazi kiotomatiki, kulinda mazungumzo, na kufurahia amri mbalimbali za burudani na zana.
 
 ### What's New in v1.1.1
 - 🌐 **Language System** — Change language with `.language`. 17 languages supported.

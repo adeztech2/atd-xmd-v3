@@ -8,7 +8,7 @@ export default async (context) => {
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
     if (!m.isGroup) return sendInteractive(client, m, `Command meant for groups.
-> 👑 *MaloneX*`);
+> 👑 *ADEZ XMD*`);
 
     const resolveParticipantJid = (p, participants) => {
         if (p.pn) return String(p.pn).replace(/\D/g, '') + '@s.whatsapp.net';
@@ -26,13 +26,13 @@ export default async (context) => {
             ``,
             ...mentions.map(id => `@${id.split('@')[0]}`),
             `━━━━━━━━━━
-> 👑 *MaloneX*`
+> 👑 *ADEZ XMD*`
         ].join('\n');
         await client.sendMessage(m.chat, { text: txt, mentions });
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
     } catch (error) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
         await sendInteractive(client, m, `Failed to tag participants.
-> 👑 *MaloneX*`);
+> 👑 *ADEZ XMD*`);
     }
 };

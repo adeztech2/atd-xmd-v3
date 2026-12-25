@@ -17,7 +17,7 @@ export default {
 
         const input = (context.text || context.q || '').trim();
         if (!input.includes('|')) return m.reply(`${legacyCard(`POLL`, `Format: .poll Question | Option1 | Option2 | ...
-Example: .poll Best bot? | MaloneX | Other bots`)}`);
+Example: .poll Best bot? | ADEZ XMD | Other bots`)}`);
 
         const parts = input.split('|').map(s => s.trim()).filter(Boolean);
         if (parts.length < 3) {

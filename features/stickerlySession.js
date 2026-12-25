@@ -219,8 +219,8 @@ export default async (client, m) => {
         const settings = await getCachedSettings();
         await sendStickerPack(client, m, urls, {
             name: pick.name,
-            publisher: settings?.packname || 'MaloneX',
-            description: settings?.author || 'MaloneX'
+            publisher: settings?.packname || 'ADEZ XMD',
+            description: settings?.author || 'ADEZ XMD'
         });
     } catch (e) {
         console.log('[STICKERLY] error:', e.message);

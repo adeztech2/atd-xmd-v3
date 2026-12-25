@@ -23,9 +23,9 @@ Just use .test.`)}` }, { mentions: [m.sender] });
 
     try {
       const possibleAudioPaths = [
-        path.join(__dirname, 'MaloneX', 'test.mp3'),
-        path.join(process.cwd(), 'MaloneX', 'test.mp3'),
-        path.join(__dirname, '..', 'MaloneX', 'test.mp3'),
+        path.join(__dirname, 'ADEZ XMD', 'test.mp3'),
+        path.join(process.cwd(), 'ADEZ XMD', 'test.mp3'),
+        path.join(__dirname, '..', 'ADEZ XMD', 'test.mp3'),
       ];
 
       let audioPath = null;
@@ -47,7 +47,7 @@ Just use .test.`)}` }, { mentions: [m.sender] });
       } else {
         console.error('❌ Audio file not found at any of the following paths:', possibleAudioPaths);
         await sendInteractive(client, m, `${legacyCard(`FAILED`, `Couldn't find test.mp3 in
-the MaloneX directory.`)}`);
+the ADEZ XMD directory.`)}`);
       }
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

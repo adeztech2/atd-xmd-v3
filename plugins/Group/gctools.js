@@ -14,7 +14,7 @@ async function sendSelectButtons(client, m, fq, bodyText, title, rows) {
     }
     try {
         const btnV2 = new ButtonV2(client);
-        btnV2.setBody(bodyText).setFooter('> 👑 *MaloneX*');
+        btnV2.setBody(bodyText).setFooter('> 👑 *ADEZ XMD*');
         for (const row of rows.slice(0, 3)) {
             btnV2.addButton(row.header || row.title, row.id);
         }
@@ -42,7 +42,7 @@ export default [
                         '📋 .ngc <group name>',
                         '📌 Tag members to add them',
                         '',
-                        '  .ngc MaloneX Squad @user',
+                        '  .ngc ADEZ XMD Squad @user',
                         '  .newgc My Group',
                     ])
                 });

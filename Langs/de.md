@@ -1,8 +1,8 @@
-# MaloneX — German (Deutsch)
+# ADEZ XMD — German (Deutsch)
 
 [⬅ Back to main README](../README.md)
 
-**MaloneX** ist ein moderner WhatsApp-Bot basierend auf Baileys Multi-Device. Er hilft bei der Gruppenverwaltung, Automatisierung, Chat-Schutz und unterhaltsamen/nützlichen Befehlen.
+**ADEZ XMD** ist ein moderner WhatsApp-Bot basierend auf Baileys Multi-Device. Er hilft bei der Gruppenverwaltung, Automatisierung, Chat-Schutz und unterhaltsamen/nützlichen Befehlen.
 
 ### What's New in v1.1.1
 - 🌐 **Language System** — Change language with `.language`. 17 languages supported.

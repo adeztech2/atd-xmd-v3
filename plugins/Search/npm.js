@@ -30,7 +30,7 @@ export default {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
                 return sendInteractive(client, m, `No packages found for "${query}".
 Your search skills are as bad as your life choices.
-> 👑 *MaloneX*`);
+> 👑 *ADEZ XMD*`);
             }
 
             let resultText = `${legacyCard(`NPM SEARCH`, ``)}`;

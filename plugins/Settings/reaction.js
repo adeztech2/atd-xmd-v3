@@ -12,7 +12,7 @@ export default async (context) => {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
     const fmtMsg = (msg) => `${msg}
-> 👑 *MaloneX*`;
+> 👑 *ADEZ XMD*`;
 
     try {
       const settings = await getSettings();

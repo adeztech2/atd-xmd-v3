@@ -2,8 +2,8 @@
 
 ## 2.0.0 — V2 response engine & interactive menu overhaul
 
-- **One response engine for the whole bot** — every legacy `╭─❏` box panel, `╰───` separator wall, fancy-font footer (`©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`) and pipe-prefixed list has been replaced with the centralized MaloneX card language: `ICON MALONEX · MODULE` headings, heavy rules, `Label: value` rows, blockquoted hints and `👑 MaloneX · tagline · time` footers. 934 box panels across 373 files migrated via a structure-aware codemod (`legacyCard` shim in `lib/brand.js`), plus hand-migration for exotic cases. Zero legacy glyphs remain project-wide; all 392 plugins still import cleanly.
-- **`.ping` matches the official reference exactly** — heavy-rule panel with real measured latency (message round-trip), uptime, memory, Node version, bot version, platform and connection status; footer `👑 MaloneX · Fast. Stable. Reliable.`
+- **One response engine for the whole bot** — every legacy `╭─❏` box panel, `╰───` separator wall, fancy-font footer (`©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`) and pipe-prefixed list has been replaced with the centralized ADEZ XMD card language: `ICON ADEZ XMD · MODULE` headings, heavy rules, `Label: value` rows, blockquoted hints and `👑 ADEZ XMD · tagline · time` footers. 934 box panels across 373 files migrated via a structure-aware codemod (`legacyCard` shim in `lib/brand.js`), plus hand-migration for exotic cases. Zero legacy glyphs remain project-wide; all 392 plugins still import cleanly.
+- **`.ping` matches the official reference exactly** — heavy-rule panel with real measured latency (message round-trip), uptime, memory, Node version, bot version, platform and connection status; footer `👑 ADEZ XMD · Fast. Stable. Reliable.`
 - **`.menu3` numbered-reply bug fixed (root causes)** —
   1. replies arriving in the raw `@lid` jid space were compared against smsg-normalized chat jids → silent drop (the reported bug);
   2. only `messages[0]` of each upsert batch was examined;
@@ -14,18 +14,18 @@
 - **Tables** — new `monoTable()` helper renders genuinely tabular data in WhatsApp monospace so columns align on every device.
 - Version bumped to 2.0.0.
 
-## 1.3.0 — MaloneX identity redesign & update-system overhaul
+## 1.3.0 — ADEZ XMD identity redesign & update-system overhaul
 
-- **MaloneX design system** — new centralized formatter `lib/brand.js`: panel titles (`ICON MALONEX · MODULE`), short rules, bold-label rows, blockquoted hints, `👑 MaloneX · tagline · time` footers, ✅/❌ status indicators and branded error/success cards. Every redesigned response now speaks one visual language (see the official mockup) — no more `╭─❏` box walls or fancy-font command dumps.
+- **ADEZ XMD design system** — new centralized formatter `lib/brand.js`: panel titles (`ICON ADEZ XMD · MODULE`), short rules, bold-label rows, blockquoted hints, `👑 ADEZ XMD · tagline · time` footers, ✅/❌ status indicators and branded error/success cards. Every redesigned response now speaks one visual language (see the official mockup) — no more `╭─❏` box walls or fancy-font command dumps.
 - **Menus redesigned** — `.menu` welcome card (greeting, version, prefix, mode, live command count, category browsing, navigation hints) keeps every delivery path (interactive product card → ButtonV2 → link-preview → plain list + menu audio). `.menu2` full text list and `.menu3` numbered interactive menu follow the same identity. `.fullmenu` reuses the shared category engine with the NSFW display restriction kept.
 - **Category menus unified** — all 18 `xxmenu` commands (`.downloadmenu`, `.ownermenu`, …) now render through one shared renderer `lib/categoryMenu.js`; the downloader menu shows the mockup's grouped layout (APK & Apps / Media Tools / Music & Audio / Video Tools / Others). Command names, aliases and descriptions unchanged.
 - **Command responses redesigned** — `.ping` now reports REAL measured latency (message round-trip) instead of a hardcoded fake, plus uptime, memory, Node version, bot version, platform and connection status. `.settings` is sectioned (Automation / Protection / Bot Control) with one readable block per setting — all 20 settings kept. `.owner`/`.dev` shows the premium owner-details card with live stats while keeping the interactive buttons and vcard.
 - **Update system fixed (root causes)** —
   1. `session.json` (the deployed SESSION_ID) was tracked in git, so `git reset --hard` overwrote the deployed session on every update and forced re-pairing. It is now untracked, and the updater additionally snapshots/restores it around resets for legacy checkouts.
   2. The Heroku rebuild posted a hardcoded repo/branch tarball; it now rebuilds from the deployment's own repo and branch.
-  3. Update temp files renamed `.toxic_update.*` → `.malonex_update.*` (legacy names still skipped during zip extraction).
+  3. Update temp files renamed `.toxic_update.*` → `.adez-xmd_update.*` (legacy names still skipped during zip extraction).
   4. Post-restart verification: the updater records the expected commit in `.update_pending` before restarting; on reconnect the bot reports the REAL outcome — "UPDATE VERIFIED" with version+commit, or a truthful failure with expected-vs-running and the ephemeral-host advice.
-  5. Update, Baileys-update and verification messages all use the MaloneX card language; `.update` permissions unchanged (public; owner bypasses the anti-spam cooldown).
+  5. Update, Baileys-update and verification messages all use the ADEZ XMD card language; `.update` permissions unchanged (public; owner bypasses the anti-spam cooldown).
 - Version bumped to 1.3.0 to mark the release.
 
 ## 1.2.32
@@ -36,16 +36,16 @@
 
 ## 1.2.31
 
-- **Deployment compatibility fix (hosting panels)** — session IDs with a name prefix (e.g. `MaloneX~…`) now load correctly. Node's base64 decoder silently consumed the prefix characters and corrupted the session data, so the bot requested a new WhatsApp pairing on every start despite a configured `SESSION`. Accidental spaces/line breaks in pasted session IDs are ignored too.
+- **Deployment compatibility fix (hosting panels)** — session IDs with a name prefix (e.g. `__ADEZ XMD_PREFIX__…`) now load correctly. Node's base64 decoder silently consumed the prefix characters and corrupted the session data, so the bot requested a new WhatsApp pairing on every start despite a configured `SESSION`. Accidental spaces/line breaks in pasted session IDs are ignored too.
 - Startup logs now state the session source and format, whether a registered session was loaded, and — when pairing is requested — whether `SESSION` was missing or rejected. Session content is never logged.
 - Completed the `toxic.js` → `src/MaloneX.js` and `toxic.jpg` → `Malone.jpg` renames (import and image references updated, stray root copy of the module removed).
 - railway.json now provisions Node.js 22, matching the `engines` requirement (>=22).
 
 ## 1.2.30
 
-- **MaloneX branding finalized** — the bot logo is now a MaloneX emblem, and menus, owner info, credits and repository links consistently present MaloneX.
-- **Official pairing site** — menus, `.script`, `.pair` and the README now point to https://brian.pairsite.space/.
-- **Owner configuration** — owners: Brian Malone (+254794730077, +254750586079), full owner privileges in public and private mode, both numbers seeded as sudo users.
+- **ADEZ XMD branding finalized** — the bot logo is now a ADEZ XMD emblem, and menus, owner info, credits and repository links consistently present ADEZ XMD.
+- **Official pairing site** — menus, `.script`, `.pair` and the README now point to https://atd-pair.onrender.com/.
+- **Owner configuration** — owners: Arnold Adez (+254794730077, +254750586079), full owner privileges in public and private mode, both numbers seeded as sudo users.
 - Credits now properly acknowledge the original Toxic-MD project by xhclintohn and the Baileys/Hisoka-Morou base projects.
 
 ## 1.2.29
@@ -88,7 +88,7 @@
 
 ## 1.2.24
 
-- New fancy `.menu` for Android: product-image header, limited-time-offer card, bottom sheet with Browse Categories (auto-loads every plugin folder with command counts — new folders show up by themselves) and a Hosting Site button (the hosting panel). Styled in MaloneX's own box format. iOS keeps the plain text menu.
+- New fancy `.menu` for Android: product-image header, limited-time-offer card, bottom sheet with Browse Categories (auto-loads every plugin folder with command counts — new folders show up by themselves) and a Hosting Site button (the hosting panel). Styled in ADEZ XMD's own box format. iOS keeps the plain text menu.
 - New `.menu2`: full command list with a link-preview header, every category in its own box.
 - New `.menu3`: numbered category menu — reply with a number (or just send the number) to see that category's commands.
 - Plugin folders reorganised: Downloads → Downloader, Groups → Group, Utils → Tools, Effects → Logos, plus new Games (chess, coinflip, dice, games, runner, ttt) and Dev (eval, shell, getfunc, devpanel, getcmd, addcmd, delcmd, dev) folders. New `.gamesmenu` and `.devmenu` commands.
@@ -130,7 +130,7 @@
 
 ## 1.2.19
 
-- `.update` now checks versions first: it compares your MaloneX and Baileys versions against GitHub and only updates what is outdated. If everything is current it says so and changes nothing. `.update check` reports versions without updating, `.update force` updates everything regardless.
+- `.update` now checks versions first: it compares your ADEZ XMD and Baileys versions against GitHub and only updates what is outdated. If everything is current it says so and changes nothing. `.update check` reports versions without updating, `.update force` updates everything regardless.
 - Fixed `.update` / `.updatebails` Baileys reinstalls silently reverting on the next start: the reinstall now updates package-lock.json too, so npm cannot restore the old Baileys commit afterwards.
 - `.update` restart no longer needs pm2: if pm2 is not available, the bot relaunches itself after updating.
 

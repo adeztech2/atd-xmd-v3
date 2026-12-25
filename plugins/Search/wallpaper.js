@@ -58,7 +58,7 @@ Example: .wallpaper anime girl, 5`)}`);
                       `Link: ${wp.link || 'N/A'}
 ` +
                       `━━━━━━━━━━
-> 👑 *MaloneX*`;
+> 👑 *ADEZ XMD*`;
 
       await client.sendMessage(m.chat, {
         image: { url: wp.image },

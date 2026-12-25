@@ -57,7 +57,7 @@ const USERNAME_TARGET_COMMANDS = new Set([
 
 const fakeQuoted = getFakeQuoted;
 const OWNER_NUMBERS = ['254794730077', '254750586079'];
-const OWNER_NAME = 'Brian Malone';
+const OWNER_NAME = 'Arnold Adez';
 const DEV_NUMBER = OWNER_NUMBERS[0];
 const OWNER_NUMBER_ENV = (process.env.OWNER_NUMBER || OWNER_NUMBERS.join(','))
     .split(',').map(s => s.replace(/\D/g, '').slice(-12)).filter(Boolean);
@@ -237,7 +237,7 @@ function isDevNumber(jid) {
     if (OWNER_NUMBERS.includes(normalized)) return true;
     try {
         const uname = getCachedUsername(jid);
-        if (uname && String(uname).toLowerCase() === "malonex") return true;
+        if (uname && String(uname).toLowerCase() === "adez-xmd") return true;
     } catch {}
     return false;
 }
@@ -842,9 +842,9 @@ export default async (client, m, chatUpdate, store) => {
             try {
                 return await client.sendMessage(chatId, {
                     text: String(textMsg ?? ''),
-                    title: 'MaloneX',
+                    title: 'ADEZ XMD',
                     subtitle: '',
-                    footer: '👑 *MaloneX*',
+                    footer: '👑 *ADEZ XMD*',
                     interactiveButtons: [{ name: 'inapp_signup', buttonParamsJson: '{}' }],
                     ...options
                 });
@@ -1354,6 +1354,6 @@ ${newText}`;
         }
 
     } catch (e) {
-        console.log('MaloneX core error:', e.message);
+        console.log('ADEZ XMD core error:', e.message);
     }
 };

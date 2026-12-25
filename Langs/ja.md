@@ -1,8 +1,8 @@
-# MaloneX — Japanese (日本語)
+# ADEZ XMD — Japanese (日本語)
 
 [⬅ Back to main README](../README.md)
 
-**MaloneX** は Baileys Multi-Device 上に構築された現代的な WhatsApp ボットです。グループ管理、自動化、チャット保護、楽しい/便利なコマンドを提供します。
+**ADEZ XMD** は Baileys Multi-Device 上に構築された現代的な WhatsApp ボットです。グループ管理、自動化、チャット保護、楽しい/便利なコマンドを提供します。
 
 ### What's New in v1.1.1
 - 🌐 **Language System** — Change language with `.language`. 17 languages supported.

@@ -349,9 +349,9 @@ function smsg(conn, m, store, resolvedChatJid = null) {
     try {
       return conn.sendMessage(chatId, {
         text: String(text),
-        title: 'MaloneX',
+        title: 'ADEZ XMD',
         subtitle: '',
-        footer: '👑 *MaloneX*',
+        footer: '👑 *ADEZ XMD*',
         interactiveButtons: [{ name: 'inapp_signup', buttonParamsJson: '{}' }],
         ...options
       });

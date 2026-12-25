@@ -1,8 +1,8 @@
-# MaloneX — Yoruba (Yorùbá)
+# ADEZ XMD — Yoruba (Yorùbá)
 
 [⬅ Back to main README](../README.md)
 
-**MaloneX** jẹ bot WhatsApp igbalode ti a kọ lori Baileys Multi-Device. O ṣe iranlọwọ lati ṣakoso awọn ẹgbẹ, ṣe adaṣiṣẹ, daabobo ifọrọwanilẹnujo ati gbadun awọn aṣẹ to wulo.
+**ADEZ XMD** jẹ bot WhatsApp igbalode ti a kọ lori Baileys Multi-Device. O ṣe iranlọwọ lati ṣakoso awọn ẹgbẹ, ṣe adaṣiṣẹ, daabobo ifọrọwanilẹnujo ati gbadun awọn aṣẹ to wulo.
 
 ### What's New in v1.1.1
 - 🌐 **Language System** — Change language with `.language`. 17 languages supported.

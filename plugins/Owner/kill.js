@@ -41,7 +41,7 @@ The group will be renamed.
 THIS PROCESS CANNOT BE STOPPED.`)}`);
 
         try { await client.groupUpdateSubject(m.chat, "Proven Useless🦄🚮"); } catch (e) {}
-        try { await client.groupUpdateDescription(m.chat, "Terminated by MaloneX\n\nThis group was closed by an admin."); } catch (e) {}
+        try { await client.groupUpdateDescription(m.chat, "Terminated by ADEZ XMD\n\nThis group was closed by an admin."); } catch (e) {}
         try { await client.groupRevokeInvite(m.chat); } catch (e) {}
         try { await client.groupSettingUpdate(m.chat, 'announcement'); } catch (e) {}
 

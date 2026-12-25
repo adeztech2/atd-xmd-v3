@@ -56,7 +56,7 @@ import { legacyCard } from '../../lib/brand.js';
 ` +
               `━━━━━━━━━━
 ` +
-              `> 👑 *MaloneX*`;
+              `> 👑 *ADEZ XMD*`;
 
           await sendInteractive(client, m, msg);
       }

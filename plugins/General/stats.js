@@ -46,7 +46,7 @@ export default {
 
             const uptime = formatUptime(process.uptime());
             const platform = await detectHostingPlatform(detectPlatform());
-            const bName = botname || 'MaloneX';
+            const bName = botname || 'ADEZ XMD';
 
             const cmdCount = Object.keys(commands).length;
             const groupCount = global._toxicGroupMetaCache?.size ?? '?';
@@ -97,7 +97,7 @@ export default {
 ` +
                 `━━━━━━━━━━
 ` +
-                `> 👑 *MaloneX*`;
+                `> 👑 *ADEZ XMD*`;
 
             await client.sendMessage(m.chat, { react: { text: '📊', key: m.reactKey } });
             await client.sendMessage(m.chat, { text });

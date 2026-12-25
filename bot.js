@@ -406,7 +406,7 @@ const { createStatusReactor, createStatusViewer, attachStatusStanzaListener, des
 const statusLikeState = new Map();
 const statusViewState = new Map();
 
-// Map MaloneX settings to the keys the shipped script reads. Existing
+// Map ADEZ XMD settings to the keys the shipped script reads. Existing
 // setting keys and the .autolike/.autoview commands are untouched; values
 // are read fresh on every call. statusLikeEmojis '' makes the script use
 // its own default emoji.
@@ -563,7 +563,7 @@ async function startToxic() {
 
     let settingss = await getCachedSettings();
     if (!settingss) {
-      console.log('❌ MALONEX FAILED TO CONNECT - Settings not found');
+      console.log('❌ ADEZ XMD FAILED TO CONNECT - Settings not found');
       global._toxicIsStarting = false;
       return;
     }
@@ -1033,7 +1033,7 @@ ${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 �
                   const effectiveSender = mek.key.fromMe ? (client.user?.id || sender) : sender;
                   const cleanSender = effectiveSender && effectiveSender.includes(':') && !effectiveSender.endsWith('@lid') ? effectiveSender.split(':')[0] + '@' + effectiveSender.split('@')[1] : effectiveSender;
                   const nfM = { ...mek, body: selectedCmd, text: selectedCmd, command, prefix: effectivePrefix, sender: cleanSender, from: remoteJid, chat: remoteJid, isGroup: remoteJid.endsWith('@g.us') };
-                  toxic(client, nfM, { type: "notify" }, store).catch(e => console.log('❌ [MALONEX INTERACTIVE]:', e.message));
+                  toxic(client, nfM, { type: "notify" }, store).catch(e => console.log('❌ [ADEZ XMD INTERACTIVE]:', e.message));
                   continue;
                 }
               }
@@ -1048,7 +1048,7 @@ ${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 �
               const effectiveSenderL = mek.key.fromMe ? (client.user?.id || sender) : sender;
               const cleanSender = effectiveSenderL && effectiveSenderL.includes(':') && !effectiveSenderL.endsWith('@lid') ? effectiveSenderL.split(':')[0] + '@' + effectiveSenderL.split('@')[1] : effectiveSenderL;
               const listM = { ...mek, body: selectedCmd, text: selectedCmd, command, prefix: effectivePrefix, sender: cleanSender, from: remoteJid, chat: remoteJid, isGroup: remoteJid.endsWith('@g.us') };
-              toxic(client, listM, { type: "notify" }, store).catch(e => console.log('❌ [MALONEX LIST]:', e.message));
+              toxic(client, listM, { type: "notify" }, store).catch(e => console.log('❌ [ADEZ XMD LIST]:', e.message));
               setImmediate(() => {
                   if (settings?.autoread === true || settings?.autoread === 'true' || settings?.autoread === 1) { client.readMessages([mek.key]).catch(() => {}); }
                   if (remoteJid.endsWith('@s.whatsapp.net') && presence && presence !== 'off') {
@@ -1111,7 +1111,7 @@ ${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 �
               if (_sec) rememberPoll(remoteJid, mek.key.id, _sec, _creator, { participantAlt: _key.participantAlt || '', remoteJidAlt: _key.remoteJidAlt || '', addressingMode: _key.addressingMode || '', options: _opts });
             }
           } catch {}
-          toxic(client, m, { type: "notify" }, store).catch(e => console.log('❌ [MALONEX ASYNC]:', e.message));
+          toxic(client, m, { type: "notify" }, store).catch(e => console.log('❌ [ADEZ XMD ASYNC]:', e.message));
           setImmediate(() => {
               if (settings?.autoread === true || settings?.autoread === 'true' || settings?.autoread === 1) { client.readMessages([mek.key]).catch(() => {}); }
               if (remoteJid.endsWith('@s.whatsapp.net') && presence && presence !== 'off') {
@@ -1246,8 +1246,8 @@ ${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 �
         if (client.ws && typeof client.ws.on === 'function') {
           // Guard: 'open' reaching this block twice for the same client must
           // not stack duplicate ws listeners.
-          if (!client._malonexLifecycleBound) {
-          client._malonexLifecycleBound = true;
+          if (!client._adezXmdLifecycleBound) {
+          client._adezXmdLifecycleBound = true;
           client.ws.on('close', () => {
             console.log('🔌 [WS CLOSE] WebSocket closed');
             if (!global._toxicShuttingDown && !global._toxicReconnectTimer) {
@@ -1395,7 +1395,7 @@ ${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 �
 
     global._toxicIsStarting = false;
   } catch (error) {
-    console.log('❌ [START MALONEX ERROR]:', error);
+    console.log('❌ [START ADEZ XMD ERROR]:', error);
     global._toxicCurrentClient = null;
     global._toxicIsStarting = false;
     if (!global._toxicReconnectTimer) global._toxicReconnectTimer = setTimeout(() => { global._toxicReconnectTimer = null; startToxic(); }, 5000);

@@ -82,7 +82,7 @@ Try a different search term.`)}`);
     });
     list += `
 Reply with a number (1-${top.length}) to send that pack.
-> 👑 *MaloneX*`;
+> 👑 *ADEZ XMD*`;
 
     await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
     await sendInteractive(client, m, list);

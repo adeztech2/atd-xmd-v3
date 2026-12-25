@@ -1,8 +1,8 @@
-# MaloneX — Hausa
+# ADEZ XMD — Hausa
 
 [⬅ Back to main README](../README.md)
 
-**MaloneX** shine sabon bot na WhatsApp wanda aka gina akan Baileys Multi-Device. Yana taimakawa wajen sarrafa kungiyoyi, aiki ta atomatik, kare tattaunawa da amfani da umarni masu amfani.
+**ADEZ XMD** shine sabon bot na WhatsApp wanda aka gina akan Baileys Multi-Device. Yana taimakawa wajen sarrafa kungiyoyi, aiki ta atomatik, kare tattaunawa da amfani da umarni masu amfani.
 
 ### What's New in v1.1.1
 - 🌐 **Language System** — Change language with `.language`. 17 languages supported.

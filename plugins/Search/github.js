@@ -3,11 +3,11 @@ import fetch from 'node-fetch';
   import { legacyCard } from '../../lib/brand.js';
 
   const HEADERS = {
-      'User-Agent': 'MaloneX-Bot/2.0',
+      'User-Agent': 'ADEZ-XMD-Bot/2.0',
       'Accept': 'application/vnd.github.v3+json',
   };
 
-  // MaloneX response engine: array lines render as one branded card.
+  // ADEZ XMD response engine: array lines render as one branded card.
   const fmt = (lines) => {
       const arr = (Array.isArray(lines) ? lines : [lines])
           .filter(l => !/^╭?─*[❗❏]? ?「/.test(l));
@@ -21,7 +21,7 @@ import fetch from 'node-fetch';
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
           return sendInteractive(client, m, fmt([
               'Usage: ' + prefix + 'github <username>',
-              'Example: ' + prefix + 'github brianmalone63',
+              'Example: ' + prefix + 'github adeztech2',
               '',
           ]));
       }
@@ -87,7 +87,7 @@ import fetch from 'node-fetch';
           // Send profile picture if available
           if (u.avatar_url) {
               try {
-                  const imgRes = await fetch(u.avatar_url, { headers: { 'User-Agent': 'MaloneX-Bot/2.0' } });
+                  const imgRes = await fetch(u.avatar_url, { headers: { 'User-Agent': 'ADEZ-XMD-Bot/2.0' } });
                   if (imgRes.ok) {
                       const imgBuf = Buffer.from(await imgRes.arrayBuffer());
                       return client.sendMessage(m.chat, {

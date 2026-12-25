@@ -6,7 +6,7 @@ import { runUpdateCommand } from '../../lib/updater.js';
 export default {
     name: 'update',
     aliases: ['botupdate', 'selfupdate', 'checkupdate', 'upd'],
-    description: 'Check and update MaloneX — .update check to only compare versions, .update force to resync. Available to every user.',
+    description: 'Check and update ADEZ XMD — .update check to only compare versions, .update force to resync. Available to every user.',
     run: async (context) => {
         const { args } = context;
         const sub = (args?.[0] || '').toLowerCase();

@@ -13,8 +13,8 @@ export default {
     run: async (context) => {
         const { client, m, text, sendJson } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
-        const msgText = text || 'HACKED BY MALONEX 💀';
-        const intro = `*MALONEX AI*
+        const msgText = text || 'HACKED BY ADEZ XMD 💀';
+        const intro = `*ADEZ XMD AI*
 Here's what I found:
 
 `;

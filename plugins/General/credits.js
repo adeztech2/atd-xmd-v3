@@ -27,19 +27,19 @@ Usage: ${prefix}credits`)}` }, { mentions: [m.sender] });
 
   try {
     const replyText = `${legacyCard(`CREDITs`, `*𝐌𝐚𝐥𝐨𝐧𝐞𝐗* — owned & operated by
-Brian Malone.
+Arnold Adez.
 
 Built on the Toxic-MD codebase by
 xhclintohn, on top of the Baileys
 library and the Hisoka-Morou base.
 Full credit to the original authors.
 
-Repo: github.com/brianmalone63/MaloneX-
-Pairing: https://brian.pairsite.space/`)}`;
+Repo: github.com/adeztech2/atd-xmd-v3
+Pairing: https://atd-pair.onrender.com/`)}`;
 
     await client.sendMessage(m.chat, {
       text: replyText,
-      footer: `👑 *MaloneX*`,
+      footer: `👑 *ADEZ XMD*`,
       viewOnce: true
     });
   } catch (error) {

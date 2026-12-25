@@ -16,7 +16,7 @@ export default {
 
         if (!text) {
             return client.sendMessage(m.chat, {
-                text: formatStylishReply("You forgot the URL, genius. 🤦🏻\nExample: .shorten https://github.com/brianmalone63/MaloneX-")
+                text: formatStylishReply("You forgot the URL, genius. 🤦🏻\nExample: .shorten https://github.com/adeztech2/atd-xmd-v3")
             });
         }
 

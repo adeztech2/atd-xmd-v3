@@ -25,7 +25,7 @@ Usage: uptime`)}`);
     };
 
     const uptimeText = formatUptime(process.uptime());
-    const replyText = `${legacyCard(`UPTIME`, `*${botname || 'MaloneX'} Uptime*
+    const replyText = `${legacyCard(`UPTIME`, `*${botname || 'ADEZ XMD'} Uptime*
 
 Running for: *${uptimeText}*.`)}`;
     await sendInteractive(client, m, replyText);

@@ -78,7 +78,7 @@ The code expires quickly so
 move your slow ass.`)}`
                                 },
                                 footer: {
-                                    text: 'MaloneX Pairing System'
+                                    text: 'ADEZ XMD Pairing System'
                                 },
                                 nativeFlowMessage: {
                                     messageVersion: 1,
@@ -138,11 +138,11 @@ it expires quick.`)}`);
                             text: `${legacyCard(`SEssION CONNECTED`, `The long code above is your
 Session ID. Copy and store it
 safely, you'll need it to
-deploy your MaloneX bot!
+deploy your ADEZ XMD bot!
 This ID does not expire.
 
-Repo: github.com/brianmalone63/MaloneX-
-Official pairing: https://brian.pairsite.space/`)}`
+Repo: github.com/adeztech2/atd-xmd-v3
+Official pairing: https://atd-pair.onrender.com/`)}`
                         }, quotedMsg ? { quoted: quotedMsg } : {});
                     } catch {}
 

@@ -27,7 +27,7 @@ END:VCARD`;
 
         const cont = './contacts.vcf';
 
-        await sendInteractive(client, m, `${legacyCard(`VCF`, `A moment, MaloneX is compiling
+        await sendInteractive(client, m, `${legacyCard(`VCF`, `A moment, ADEZ XMD is compiling
 ${gcdata.participants.length} contacts into a VCF...`)}`);
 
         await fs.promises.writeFile(cont, vcard);

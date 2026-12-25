@@ -75,7 +75,7 @@ export default {
                 await client.sendMessage(m.chat, {
                     text: `📊 *${pollName}*
 Tap an option to vote:`,
-                    footer: 'MaloneX poll vote',
+                    footer: 'ADEZ XMD poll vote',
                     interactiveButtons: options.map((name) => ({
                         name: 'quick_reply',
                         buttonParamsJson: JSON.stringify({ display_text: name, id: encodePollVoteButton(pollId, creatorJid, secret, name) })
@@ -85,7 +85,7 @@ Tap an option to vote:`,
                 await client.sendMessage(m.chat, {
                     text: `📊 *${pollName}*
 Pick an option to vote:`,
-                    footer: 'MaloneX poll vote',
+                    footer: 'ADEZ XMD poll vote',
                     buttonText: 'Vote',
                     sections: [{ title: pollName, rows: options.map((name) => ({ title: name, rowId: encodePollVoteButton(pollId, creatorJid, secret, name) })) }]
                 });

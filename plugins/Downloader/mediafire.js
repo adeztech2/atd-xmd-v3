@@ -40,7 +40,7 @@ export default async (context) => {
       fileName: file.name,
       mimetype: 'application/octet-stream',
       caption: `${legacyCard(`MEDIAFIRE DL`, `File: ${file.name}${file.size ? `\n│ Size: ${file.size}` : ''}
-Downloaded by ${botname || 'MaloneX'}`)}`
+Downloaded by ${botname || 'ADEZ XMD'}`)}`
     });
   } catch (error) {
     console.error('mediafire error:', error);

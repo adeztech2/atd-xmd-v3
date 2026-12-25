@@ -7,7 +7,7 @@ export default async (context) => {
     await ownerMiddleware(context, async () => {
         const { client, m } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-        await sendInteractive(client, m, `${legacyCard(`RESTART`, `Restarting MaloneX...`)}`);
+        await sendInteractive(client, m, `${legacyCard(`RESTART`, `Restarting ADEZ XMD...`)}`);
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
         setTimeout(() => { process.exit(0); }, 3000);
     });

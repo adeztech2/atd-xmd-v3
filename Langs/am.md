@@ -1,8 +1,8 @@
-# MaloneX — Amharic (አማርኛ)
+# ADEZ XMD — Amharic (አማርኛ)
 
 [⬅ Back to main README](../README.md)
 
-**MaloneX** በ Baileys Multi-Device ላይ የተገነባ ዘመናዊ የ WhatsApp ቦት ነው። ቡድኖችን ለማስተዳደር፣ ስራዎችን ለመሞከር፣ ቻቶችን ለመጠበቅ እና አስደሳች/ጠቃሚ ትዕዛዞችን ለመጠቀም ይረዳል።
+**ADEZ XMD** በ Baileys Multi-Device ላይ የተገነባ ዘመናዊ የ WhatsApp ቦት ነው። ቡድኖችን ለማስተዳደር፣ ስራዎችን ለመሞከር፣ ቻቶችን ለመጠበቅ እና አስደሳች/ጠቃሚ ትዕዛዞችን ለመጠቀም ይረዳል።
 
 ### What's New in v1.1.1
 - 🌐 **Language System** — Change language with `.language`. 17 languages supported.

@@ -48,7 +48,7 @@ const EXTRA_ALIASES = {
   fetch:      ['get', 'web', 'curl', 'url', 'http', 'https'],
   ping:       ['p', 'speed', 'latency', 'response', 'pong', 'px'],
   menu:       ['commands', 'list', 'cmds', 'm'],
-  start:      ['malonex'],
+  start:      ['adez-xmd'],
   help:       ['h', 'info', 'usage'],
   eval:       ['ev', 'evl'],
   shell:      ['sh', 'bash', 'terminal', 'exec'],

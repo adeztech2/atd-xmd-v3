@@ -108,7 +108,7 @@ export default {
                 ` *LID JID:* ${lidJid || 'Unknown'}`,
                 ` *PhoneNum (PN):* ${phone ? '+' + phone : 'Unknown'}`,
                 '',
-                '> 👑 *MaloneX*'
+                '> 👑 *ADEZ XMD*'
             ];
 
             const mentions = [mentionJid].filter(Boolean);

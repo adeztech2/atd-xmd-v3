@@ -27,7 +27,7 @@ export default async (context) => {
 ` +
         `━━━━━━━━━━
 ` +
-        `> 👑 *MaloneX*`;
+        `> 👑 *ADEZ XMD*`;
 
       let sent = false;
       try {

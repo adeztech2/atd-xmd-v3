@@ -1,4 +1,4 @@
-// MaloneX credential store.
+// ADEZ XMD credential store.
 // The reference project shipped this file obfuscated with hardcoded tokens;
 // they have been removed. Add your own credentials here OR set the
 // environment variables GITHUB_TOKEN / GROQ_API_KEY / GROQ_API_KEYS.

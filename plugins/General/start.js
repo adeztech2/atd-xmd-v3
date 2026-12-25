@@ -12,7 +12,7 @@ import { ButtonV2 } from '@whiskeysockets/baileys';
 
 export default {
     name: 'start',
-    aliases: ['malonex', 'bot', 'status', 'active', 'check'],
+    aliases: ['adez-xmd', 'bot', 'status', 'active', 'check'],
     description: 'Check if bot is alive',
     run: async (context) => {
         const { client, m, mode, pict, botname, text, prefix } = context;
@@ -20,14 +20,14 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
         await client.sendMessage(m.chat, { react: { text: '🤖', key: m.reactKey } });
 
-        const malonexPaths = [
-            path.join(__dirname, 'MaloneX'),
-            path.join(process.cwd(), 'MaloneX'),
-            path.join(__dirname, '..', 'MaloneX')
+        const adezXmdPaths = [
+            path.join(__dirname, 'ADEZ XMD'),
+            path.join(process.cwd(), 'ADEZ XMD'),
+            path.join(__dirname, '..', 'ADEZ XMD')
         ];
 
         let audioFolder = null;
-        for (const folderPath of malonexPaths) {
+        for (const folderPath of adezXmdPaths) {
             if (fs.existsSync(folderPath)) { audioFolder = folderPath; break; }
         }
 
@@ -42,7 +42,7 @@ export default {
             if (possibleFiles.length > 0) {
                 const randomFile = possibleFiles[Math.floor(Math.random() * possibleFiles.length)];
                 await client.sendMessage(m.chat, {
-                    audio: { url: randomFile }, ptt: true, mimetype: 'audio/mpeg', fileName: 'malonex-start.mp3'
+                    audio: { url: randomFile }, ptt: true, mimetype: 'audio/mpeg', fileName: 'adez-xmd-start.mp3'
                 });
             }
         }

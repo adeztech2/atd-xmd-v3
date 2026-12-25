@@ -51,9 +51,9 @@ export default async (context) => {
                   `🔗 *Video*: ${videoUrl}
 ` +
                   `━━━━━━━━━━
-> 👑 *MaloneX*
+> 👑 *ADEZ XMD*
 ` +
-                  `Powered by MaloneX`;
+                  `Powered by ADEZ XMD`;
 
   await sendInteractive(client, m, formatStylishReply(response));
 };

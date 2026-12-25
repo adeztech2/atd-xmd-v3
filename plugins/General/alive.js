@@ -28,7 +28,7 @@ export default {
     const { client, m, prefix, pict } = context;
     client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
 
-    const bName = botname || 'MaloneX';
+    const bName = botname || 'ADEZ XMD';
     const greeting = getTimeGreeting();
 
     try {
@@ -84,9 +84,9 @@ help, which you probably do.`)}`;
       }
       client.sendMessage(m.chat, { react: { text: '🤖', key: m.reactKey } }).catch(() => {});
       const possibleAudioPaths = [
-        path.join(__dirname, '..', 'MaloneX', 'test.mp3'),
-        path.join(process.cwd(), 'MaloneX', 'test.mp3'),
-        path.join(__dirname, 'MaloneX', 'test.mp3'),
+        path.join(__dirname, '..', 'ADEZ XMD', 'test.mp3'),
+        path.join(process.cwd(), 'ADEZ XMD', 'test.mp3'),
+        path.join(__dirname, 'ADEZ XMD', 'test.mp3'),
       ];
 
       for (const audioPath of possibleAudioPaths) {
@@ -96,7 +96,7 @@ help, which you probably do.`)}`;
               audio: { url: audioPath },
               ptt: true,
               mimetype: 'audio/mpeg',
-              fileName: 'malonex-alive.mp3'
+              fileName: 'adez-xmd-alive.mp3'
             });
             break;
           }

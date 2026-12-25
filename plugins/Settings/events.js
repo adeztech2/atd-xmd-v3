@@ -30,7 +30,7 @@ export default async (context) => {
 
       const value = args[0]?.toLowerCase();
       let groupSettings = await getGroupSettings(jid);
-      console.log('MaloneX: Group settings for', jid, ':', groupSettings);
+      console.log('ADEZ XMD: Group settings for', jid, ':', groupSettings);
       let isEnabled = groupSettings?.events === true || groupSettings?.events === 1;
 
       const _ON  = new Set(['on','enable','enabled','activate','activated','true','1','yes','start']);
@@ -71,7 +71,7 @@ ${prefix}events off`)}`);
 
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      console.error('MaloneX: Error in events.js:', error.stack);
+      console.error('ADEZ XMD: Error in events.js:', error.stack);
       await client.sendMessage(
         m.chat,
         {

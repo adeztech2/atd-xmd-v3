@@ -131,7 +131,7 @@ async function authenticationn() {
                 decodedText = attemptDecode(compact);
                 parsed = JSON.parse(decodedText);
             } catch {
-                // some pairing services prefix the id (e.g. MaloneX~<base64>).
+                // some pairing services prefix the id (e.g. __ADEZ XMD_PREFIX__<base64>).
                 // Node's base64 decoder silently consumes the prefix characters,
                 // corrupting the data — retry with everything before the first ~ removed.
                 const tilde = compact.indexOf('~');

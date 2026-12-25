@@ -22,7 +22,7 @@ export default async (context) => {
 ` +
                 `━━━━━━━━━━
 ` +
-                `> 👑 *MaloneX*`
+                `> 👑 *ADEZ XMD*`
             );
         }
 
@@ -36,7 +36,7 @@ export default async (context) => {
 ` +
             `━━━━━━━━━━
 ` +
-            `> 👑 *MaloneX*`
+            `> 👑 *ADEZ XMD*`
         );
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
     });

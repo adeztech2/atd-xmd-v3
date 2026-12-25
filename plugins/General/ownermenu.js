@@ -1,4 +1,4 @@
-// OWNER — rendered through the shared MaloneX category-menu system.
+// OWNER — rendered through the shared ADEZ XMD category-menu system.
 import { makeCategoryMenu } from '../../lib/categoryMenu.js';
 
 export default makeCategoryMenu({

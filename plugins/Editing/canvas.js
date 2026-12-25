@@ -33,7 +33,7 @@ import { legacyCard } from '../../lib/brand.js';
 ${prefix}canvas Title | type | text | watermark
 
 *Example:*
-${prefix}canvas Blinding Lights | spotify | The Weeknd | MALONEX
+${prefix}canvas Blinding Lights | spotify | The Weeknd | ADEZ XMD
 ${prefix}canvas My Video | youtube | Subscribe Now | BOT
 
 *Available Types (${CANVAS_TYPES.length}):*
@@ -49,7 +49,7 @@ ${typesList}`)}`;
           const rawType = (parts[1] || 'spotify').toLowerCase();
           const type = CANVAS_TYPES.includes(rawType) ? rawType : 'spotify';
           const text = parts[2] || '';
-          const watermark = parts[3] || 'MALONEX';
+          const watermark = parts[3] || 'ADEZ XMD';
 
           if (parts[1] && !CANVAS_TYPES.includes(rawType)) {
               return sendInteractive(client, m, `${legacyCard(`ERROR`, `Invalid type: *${parts[1]}*

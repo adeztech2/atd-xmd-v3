@@ -2,18 +2,18 @@ import { generateWAMessageFromContent, proto } from '@whiskeysockets/baileys';
 
 import { legacyCard } from '../../lib/brand.js';
 
-const REPO_URL = 'https://github.com/brianmalone63/MaloneX-';
-const PAIRING_URL = 'https://brian.pairsite.space/';
-const API_URL = 'https://api.github.com/repos/brianmalone63/MaloneX-';
+const REPO_URL = 'https://github.com/adeztech2/atd-xmd-v3';
+const PAIRING_URL = 'https://atd-pair.onrender.com/';
+const API_URL = 'https://api.github.com/repos/adeztech2/atd-xmd-v3';
 const CACHE_TTL = 10 * 60 * 1000;
-const FOOTER = '👑 *MaloneX*';
+const FOOTER = '👑 *ADEZ XMD*';
 
 let repoCache = null; // { at: number, data: { stars, forks, createdAt, updatedAt, owner, htmlUrl } }
 
 async function fetchRepoData() {
   if (repoCache && Date.now() - repoCache.at < CACHE_TTL) return repoCache.data;
   const headers = {
-    'User-Agent': 'MaloneX-Bot',
+    'User-Agent': 'ADEZ-XMD-Bot',
     'Accept': 'application/vnd.github+json'
   };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
@@ -58,7 +58,7 @@ function buildCard(repoInfo) {
 export default {
   name: 'script',
   aliases: ['repo', 'source', 'git', 'gh', 'src', 'code', 'sourcecode'],
-  description: 'Show GitHub repository info for MaloneX',
+  description: 'Show GitHub repository info for ADEZ XMD',
   run: async (context) => {
     const { client, m, botname, pict } = context;
     client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
