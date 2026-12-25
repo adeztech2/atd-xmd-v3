@@ -62,7 +62,7 @@ await handle(msg('.menu', '254700000005@s.whatsapp.net'));
 assert.strictEqual(sent.length, 1);
 const menuMsg = sent[0].content.interactive;
 assert(Buffer.isBuffer(menuMsg.header.image) && menuMsg.header.image.length > 1000);
-assert(menuMsg.body.includes('TOTAL PLUGINS'));
+assert(menuMsg.body.includes('TOTAL COMMANDS'));
 const tapBtn = menuMsg.nativeFlow.buttons[0];
 assert.strictEqual(tapBtn.type, 'single_select');
 assert.strictEqual(tapBtn.title, 'TAP HERE');
