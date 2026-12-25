@@ -1,0 +1,25 @@
+{
+  "name": "ADEZ XMD",
+  "description": "ADEZ XMD WhatsApp bot by Arnold Adez (Adez Tech Nexus) - 1000+ commands",
+  "repository": "https://github.com/adeztech2/atd-xmd-v3",
+  "logo": "https://atd-pair.onrender.com/banner.jpg",
+  "keywords": ["whatsapp", "bot", "baileys", "adez"],
+  "stack": "heroku-24",
+  "buildpacks": [{ "url": "heroku/nodejs" }],
+  "env": {
+    "SESSION_ID": { "description": "Get from pair site https://atd-pair.onrender.com", "required": true },
+    "BOT_NAME": { "description": "Bot name", "value": "ADEZ XMD", "required": false },
+    "OWNER_NUMBER": { "description": "Owner WhatsApp number with country code", "value": "254111783552", "required": false },
+    "PREFIX": { "description": "Command prefix (. or none)", "value": ".", "required": false },
+    "MODE": { "description": "public or private", "value": "public", "required": false },
+    "WEBSITE_URL": { "description": "Pair website URL", "value": "https://atd-pair.onrender.com/", "required": false },
+    "CHANNEL_LINK": { "description": "WhatsApp channel link (optional)", "required": false },
+    "GROQ_API_KEY": { "description": "Free AI key from console.groq.com (optional)", "required": false },
+    "GEMINI_API_KEY": { "description": "Free AI key from aistudio.google.com (optional)", "required": false },
+    "OPENROUTER_API_KEY": { "description": "Free AI key from openrouter.ai (optional)", "required": false },
+    "SUPABASE_URL": { "description": "Supabase URL for persistent settings (optional)", "required": false },
+    "SUPABASE_KEY": { "description": "Supabase key (optional)", "required": false },
+    "KEEP_ALIVE_URL": { "description": "Your Heroku app URL for self-ping, e.g. https://your-app.herokuapp.com/health", "required": false }
+  },
+  "formation": { "web": { "quantity": 1, "size": "eco" } }
+}

@@ -32,7 +32,7 @@ export default [
     if (!ctx.query) return ctx.reply('❌ Usage: .imagine [description]');
     await ctx.reply('⏳ Generating image...');
     const image = await fetchPublic(
-      `https://image.pollinations.ai/prompt/${encodeURIComponent(ctx.query)}?width=1024&height=1024&nologo=true`,
+      `https://image.pollinations.ai/prompt/${encodeURIComponent(ctx.query)}?width=768&height=768&seed=${Math.floor(Math.random()*99999)}`,
       { timeout: 120000 }, 15 * 1024 * 1024);
     if (!image.type.startsWith('image/')) throw new Error('image service returned no image');
     await ctx.sock.sendMessage(ctx.jid, { image: image.buffer, caption: `🎨 ${ctx.query}` }, { quoted: ctx.msg });

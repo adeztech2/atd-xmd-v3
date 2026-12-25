@@ -1,5 +1,5 @@
 // Sports via TheSportsDB free API (key 3). Clear errors on failure.
-const API = 'https://www.thesportsdb.com/api/v1/json/3';
+const API = 'https://www.thesportsdb.com/api/v1/json/123';
 const cmd = (name, description, execute) => ({
   name, category: 'Sports', permission: 'user', description,
   async execute(ctx) { try { await execute(ctx); } catch (e) { await ctx.reply(`❌ ${name} failed: ${e.message}`); } },

@@ -69,6 +69,19 @@ const command = (name, kind, usage) => ({
     await reply('⏳ Downloading...');
     let result;
     try {
+      if (name.startsWith('tiktok') && /^https?:\/\//.test(query.trim())) {
+        try {
+          const api = await (await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(query.trim())}`,
+            { signal: AbortSignal.timeout(30000) })).json();
+          const mediaUrl = kind === 'audio' ? api?.data?.music : (api?.data?.play || api?.data?.wmplay);
+          if (mediaUrl) {
+            const { buffer } = await fetchPublic(mediaUrl, {}, MAX_MB * 1024 * 1024);
+            if (kind === 'audio') await sock.sendMessage(jid, { audio: buffer, mimetype: 'audio/mpeg' }, { quoted: msg });
+            else await sock.sendMessage(jid, { video: buffer, mimetype: 'video/mp4' }, { quoted: msg });
+            return;
+          }
+        } catch { /* fall through to yt-dlp */ }
+      }
       result = await download(query.trim(), kind);
       const buffer = fs.readFileSync(result.file);
       if (!buffer.length) throw new Error('downloaded file is empty');
