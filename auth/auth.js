@@ -50,7 +50,7 @@ async function authenticationn() {
             fs.mkdirSync(sessionDir, { recursive: true });
         }
 
-        let sessionData = process.env.SESSION || '';
+        let sessionData = process.env.SESSION || process.env.SESSION_ID || '';
 
         if (!sessionData || sessionData === 'zokk') {
             if (fs.existsSync(sessionFilePath)) {
