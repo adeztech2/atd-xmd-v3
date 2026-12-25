@@ -20,19 +20,20 @@ async function ytdlp(args, timeout = 180000) {
 async function download(query, kind) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'adez-dl-'));
   const target = /^https?:\/\//.test(query) ? query : `ytsearch1:${query}`;
-  const attempts = kind === 'audio'
-    ? [
-        ['-x', '--audio-format', 'mp3', '--audio-quality', '5'],
-        ['-f', 'bestaudio', '-x', '--audio-format', 'mp3'],
-      ]
-    : [
-        ['-f', 'bv*[height<=720]+ba/b[height<=720]/b', '--merge-output-format', 'mp4'],
-        ['-f', 'best[ext=mp4]/best', '--merge-output-format', 'mp4'],
-      ];
+  const clients = ['', 'android', 'ios', 'tv', 'web_safari'];
+  const base = kind === 'audio'
+    ? ['-x', '--audio-format', 'mp3', '--audio-quality', '5']
+    : ['-f', 'bv*[height<=720]+ba/b[height<=720]/b', '--merge-output-format', 'mp4'];
+  const attempts = clients.map((client) => [
+    ...base,
+    ...(client ? ['--extractor-args', `youtube:player_client=${client}`] : []),
+  ]);
   let lastError;
   for (const attempt of attempts) {
     try {
       await ytdlp([
+        '--retries', '3', '--fragment-retries', '3',
+        ...(process.env.YT_COOKIES_FILE ? ['--cookies', process.env.YT_COOKIES_FILE] : []),
         ...attempt,
         '--max-filesize', `${MAX_MB}M`,
         '--match-filter', `duration <= ${MAX_MINUTES * 60}`,
@@ -52,8 +53,10 @@ async function download(query, kind) {
     }
   }
   fs.rmSync(dir, { recursive: true, force: true });
-  const reason = String(lastError?.stderr || lastError?.message || 'unknown error')
-    .split('\n').filter(Boolean).at(-1)?.slice(0, 200);
+  const raw = String(lastError?.stderr || lastError?.stdout || lastError?.message || 'unknown error');
+  const reason = /sign in|bot|cookies/i.test(raw)
+    ? 'YouTube blocked this server IP (bot check). Set YT_COOKIES_FILE in Render env with exported YouTube cookies, or try again later'
+    : raw.split('\n').filter(Boolean).at(-1)?.slice(0, 200);
   throw new Error(reason);
 }
 
