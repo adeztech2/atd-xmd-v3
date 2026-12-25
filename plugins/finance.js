@@ -26,15 +26,16 @@ export default [
     if (!rate) throw new Error(`unknown pair ${from}/${to}`);
     await ctx.reply(`💱 1 ${from} = *${rate.toFixed(4)} ${to}*`);
   }),
-  cmd('stocks', 'Stock price via Stooq (.stocks AAPL)', async (ctx) => {
-    const symbol = (ctx.args[0] || '').toLowerCase();
-    if (!symbol) return ctx.reply('❌ Usage: .stocks AAPL');
-    const res = await fetch(`https://stooq.com/q/l/?s=${symbol}.us&f=sd2t2ohlcv&h&e=csv`,
-      { signal: AbortSignal.timeout(20000) });
-    const lines = (await res.text()).trim().split('\n');
-    const row = lines[1]?.split(',');
-    if (!row || row[3] === 'N/D') throw new Error(`no data for ${symbol.toUpperCase()}`);
-    await ctx.reply(`📈 *${symbol.toUpperCase()}*\nOpen: ${row[3]} | High: ${row[4]} | Low: ${row[5]}\nClose: *${row[6]}* | Volume: ${row[7]}\nDate: ${row[1]}`);
+  cmd('stocks', 'Stock price (.stocks AAPL)', async (ctx) => {
+    const symbol = (ctx.args[0] || 'AAPL').toUpperCase();
+    const res = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&range=5d`,
+      { headers: { 'User-Agent': 'Mozilla/5.0 ADEZ-XMD' }, signal: AbortSignal.timeout(20000) });
+    if (!res.ok) throw new Error(`no data for ${symbol} (${res.status})`);
+    const meta = (await res.json()).chart?.result?.[0]?.meta;
+    if (!meta?.regularMarketPrice) throw new Error(`no data for ${symbol}`);
+    const prev = meta.chartPreviousClose || meta.previousClose;
+    const change = prev ? ((meta.regularMarketPrice - prev) / prev * 100).toFixed(2) : '-';
+    await ctx.reply(`📈 *${meta.symbol}* (${meta.exchangeName || ''})\nPrice: ${meta.currency || 'USD'} ${meta.regularMarketPrice}\nChange: ${change}%\nDay range: ${meta.regularMarketDayLow ?? '-'} - ${meta.regularMarketDayHigh ?? '-'}`);
   }),
   cmd('gold', 'Gold price', async ({ reply }) => {
     const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=pax-gold&vs_currencies=usd,kes',

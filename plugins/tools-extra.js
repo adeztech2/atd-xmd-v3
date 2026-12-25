@@ -10,6 +10,7 @@ const cmd = (name, description, execute) => ({
 async function quotedBuffer(sock, msg) {
   const ctx = msg.message?.extendedTextMessage?.contextInfo;
   if (!ctx?.quotedMessage) return null;
+  if (!ctx.quotedMessage.imageMessage && !ctx.quotedMessage.videoMessage && !ctx.quotedMessage.audioMessage && !ctx.quotedMessage.stickerMessage && !ctx.quotedMessage.documentMessage) return { buffer: null, quoted: ctx.quotedMessage };
   const buffer = await downloadMediaMessage(
     { key: { remoteJid: msg.key.remoteJid, id: ctx.stanzaId, participant: ctx.participant }, message: ctx.quotedMessage },
     'buffer', {}, { reuploadRequest: sock.updateMediaMessage });
@@ -116,10 +117,20 @@ export default [
   }),
   cmd('wiki', 'Wikipedia summary', async ({ query, reply }) => {
     if (!query) return reply('❌ Usage: .wiki [topic]');
-    const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(query.trim())}`,
-      { headers: { 'User-Agent': 'ADEZ-XMD' }, signal: AbortSignal.timeout(20000) });
-    if (!res.ok) throw new Error(`no Wikipedia page for ${query}`);
-    const data = await res.json();
+    const get = async (title) => {
+      const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`,
+        { headers: { 'User-Agent': 'ADEZ-XMD' }, signal: AbortSignal.timeout(20000) });
+      return r.ok ? r.json() : null;
+    };
+    let data = await get(query.trim());
+    if (!data?.extract) {
+      const search = await (await fetch(
+        `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&format=json`,
+        { headers: { 'User-Agent': 'ADEZ-XMD' }, signal: AbortSignal.timeout(20000) })).json().catch(() => null);
+      const title = search?.query?.search?.[0]?.title;
+      if (title) data = await get(title);
+    }
+    if (!data?.extract) throw new Error(`no Wikipedia page for ${query}`);
     await reply(`📚 *${data.title}*\n${data.extract?.slice(0, 1000) || ''}\n${data.content_urls?.desktop?.page || ''}`);
   }),
   cmd('news', 'Latest headlines', async ({ query, reply }) => {

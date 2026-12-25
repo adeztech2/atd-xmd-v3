@@ -44,17 +44,17 @@ export default [
   wikiSearch('series', 'TV series'),
   cmd('anime', 'Anime info (Jikan)', async ({ query, reply }) => {
     if (!query) return reply('❌ Usage: .anime [title]');
-    const data = await getJson(`https://api.jikan.moe/v4/anime?q=${encodeURIComponent(query)}&limit=1`);
-    const anime = data.data?.[0];
-    if (!anime) throw new Error(`anime not found: ${query}`);
-    await reply(`🌸 *${anime.title}* (${anime.year || '-'})\n⭐ Score: ${anime.score || '-'} | Episodes: ${anime.episodes || '-'}\n${(anime.synopsis || '').slice(0, 600)}\n${anime.url}`);
+    const data = await getJson(`https://kitsu.io/api/edge/anime?filter[text]=${encodeURIComponent(query)}&page[limit]=1`);
+    const a = data.data?.[0]?.attributes;
+    if (!a) throw new Error(`anime not found: ${query}`);
+    await reply(`🌸 *${a.canonicalTitle}* (${(a.startDate || '').slice(0, 4) || '-'})\n⭐ Rating: ${a.averageRating || '-'} | Episodes: ${a.episodeCount || '-'}\n${(a.synopsis || '').slice(0, 600)}\nhttps://kitsu.io/anime/${data.data[0].id}`);
   }),
   cmd('manga', 'Manga info (Jikan)', async ({ query, reply }) => {
     if (!query) return reply('❌ Usage: .manga [title]');
-    const data = await getJson(`https://api.jikan.moe/v4/manga?q=${encodeURIComponent(query)}&limit=1`);
-    const manga = data.data?.[0];
-    if (!manga) throw new Error(`manga not found: ${query}`);
-    await reply(`📚 *${manga.title}*\n⭐ Score: ${manga.score || '-'} | Chapters: ${manga.chapters || '-'}\n${(manga.synopsis || '').slice(0, 600)}\n${manga.url}`);
+    const data = await getJson(`https://kitsu.io/api/edge/manga?filter[text]=${encodeURIComponent(query)}&page[limit]=1`);
+    const m = data.data?.[0]?.attributes;
+    if (!m) throw new Error(`manga not found: ${query}`);
+    await reply(`📚 *${m.canonicalTitle}*\n⭐ Rating: ${m.averageRating || '-'} | Chapters: ${m.chapterCount || '-'}\n${(m.synopsis || '').slice(0, 600)}\nhttps://kitsu.io/manga/${data.data[0].id}`);
   }),
   cmd('book', 'Book info (OpenLibrary)', async ({ query, reply }) => {
     if (!query) return reply('❌ Usage: .book [title]');
@@ -78,10 +78,10 @@ export default [
   }),
   cmd('country', 'Country info (REST Countries)', async ({ query, reply }) => {
     if (!query) return reply('❌ Usage: .country Kenya');
-    const data = await getJson(`https://restcountries.com/v3.1/name/${encodeURIComponent(query)}`);
-    const c = data[0];
+    const data = await getJson(`https://countries.dev/name/${encodeURIComponent(query.trim().toLowerCase())}`);
+    const c = Array.isArray(data) ? data[0] : null;
     if (!c) throw new Error(`country not found: ${query}`);
-    await reply(`${c.flag || '🌍'} *${c.name.common}*\nCapital: ${(c.capital || []).join(', ') || '-'}\nPopulation: ${c.population?.toLocaleString() || '-'}\nRegion: ${c.region || '-'}\nCurrency: ${Object.values(c.currencies || {}).map((x) => x.name).join(', ') || '-'}`);
+    await reply(`${c.flag || '🌍'} *${c.name}*\nCapital: ${c.capital || '-'}\nPopulation: ${c.population?.toLocaleString() || '-'}\nRegion: ${c.region || '-'}\nCurrency: ${(c.currencies || []).map((x) => x.name).join(', ') || '-'}`);
   }),
   cmd('city', 'City info (Wikipedia + weather coords)', async ({ query, reply }) => {
     if (!query) return reply('❌ Usage: .city Nairobi');
@@ -92,7 +92,7 @@ export default [
   }),
   cmd('university', 'University search', async ({ query, reply }) => {
     if (!query) return reply('❌ Usage: .university [name or country]');
-    const data = await getJson(`http://universities.hipolabs.com/search?name=${encodeURIComponent(query)}`);
+    const data = await getJson(`https://universities.hipolabs.com/search?name=${encodeURIComponent(query)}`);
     if (!data.length) throw new Error(`no universities found for ${query}`);
     await reply(`🎓 *Universities: ${query}*\n${data.slice(0, 8).map((u, i) => `${i + 1}. ${u.name} (${u.country})\n${u.web_pages?.[0] || ''}`).join('\n')}`);
   }),
@@ -131,9 +131,13 @@ export default [
     const geo = await getJson(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ctx.query)}&count=1`);
     const place = geo.results?.[0];
     if (!place) throw new Error(`place not found: ${ctx.query}`);
+    const zoom = 12; const n = 2 ** zoom;
+    const tileX = Math.floor(((place.longitude + 180) / 360) * n);
+    const latRad = place.latitude * Math.PI / 180;
+    const tileY = Math.floor(((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * n);
     const image = await fetchPublic(
-      `https://staticmap.openstreetmap.de/staticmap.php?center=${place.latitude},${place.longitude}&zoom=12&size=800x500&markers=${place.latitude},${place.longitude},red-pushpin`,
-      {}, 10 * 1024 * 1024);
+      `https://tile.openstreetmap.org/${zoom}/${tileX}/${tileY}.png`,
+      { headers: { 'User-Agent': 'ADEZ-XMD WhatsApp bot' } }, 10 * 1024 * 1024);
     if (!image.type.startsWith('image/')) throw new Error('map service returned no image');
     await ctx.sock.sendMessage(ctx.jid, {
       image: image.buffer,

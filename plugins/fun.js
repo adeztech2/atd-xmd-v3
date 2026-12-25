@@ -128,9 +128,16 @@ export default [
     const emojis = ctx.query.match(/\p{Extended_Pictographic}/gu) || [];
     if (emojis.length < 2) return ctx.reply('❌ Usage: .emojimix 😀+🔥');
     const code = (e) => [...e].map((c) => c.codePointAt(0).toString(16)).join('-');
-    const url = `https://www.gstatic.com/android/keyboard/emojikitchen/20231113/u${code(emojis[0])}/u${code(emojis[0])}_u${code(emojis[1])}.png`;
-    const image = await fetchPublic(url, {}, 5 * 1024 * 1024)
-      .catch(() => { throw new Error('that emoji combination is not available in Emoji Kitchen'); });
+    let image = null;
+    for (const date of ['20201001', '20210218', '20231113', '20240530', '20240610']) {
+      for (const [a, b] of [[emojis[0], emojis[1]], [emojis[1], emojis[0]]]) {
+        const url = `https://www.gstatic.com/android/keyboard/emojikitchen/${date}/u${code(a)}/u${code(a)}_u${code(b)}.png`;
+        image = await fetchPublic(url, {}, 5 * 1024 * 1024).catch(() => null);
+        if (image) break;
+      }
+      if (image) break;
+    }
+    if (!image) throw new Error('that emoji combination is not available in Emoji Kitchen, try 😀+🔥');
     await ctx.sock.sendMessage(ctx.jid, { image: image.buffer, caption: `${emojis[0]}+${emojis[1]}` }, { quoted: ctx.msg });
   }),
   cmd('wyr', 'Would you rather', async ({ reply }) => reply(`🤷 ${pick(WYR)}`)),

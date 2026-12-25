@@ -31,11 +31,21 @@ const countryCmd = (name, description, format) => cmd(name, description, async (
 });
 
 async function wikiSummary(topic) {
-  const res = await fetchPublic(
-    `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`,
-    {}, 2 * 1024 * 1024);
-  const data = JSON.parse(res.buffer.toString('utf8'));
-  if (!data.extract) throw new Error(`no information found for ${topic}`);
+  const get = async (title) => {
+    const res = await fetchPublic(
+      `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`,
+      {}, 2 * 1024 * 1024);
+    return JSON.parse(res.buffer.toString('utf8'));
+  };
+  let data = await get(topic).catch(() => null);
+  if (!data?.extract) {
+    const search = await fetchPublic(
+      `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(topic)}&format=json`,
+      {}, 2 * 1024 * 1024).catch(() => null);
+    const title = search && JSON.parse(search.buffer.toString('utf8')).query?.search?.[0]?.title;
+    if (title) data = await get(title).catch(() => null);
+  }
+  if (!data?.extract) throw new Error(`no information found for ${topic}`);
   return `📚 *${data.title}*\n${data.extract.slice(0, 900)}\nSource: Wikipedia`;
 }
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];

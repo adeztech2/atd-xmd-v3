@@ -4,11 +4,21 @@ const cmd = (name, category, description, execute) => ({
   async execute(ctx) { try { await execute(ctx); } catch (e) { await ctx.reply(`❌ ${name} failed: ${e.message}`); } },
 });
 const wiki = async (topic) => {
-  const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`,
-    { headers: { 'User-Agent': 'ADEZ-XMD' }, signal: AbortSignal.timeout(20000) });
-  if (!res.ok) throw new Error(`no info found for ${topic}`);
-  const data = await res.json();
-  return `📚 *${data.title}*\n${(data.extract || '').slice(0, 900)}`;
+  const get = async (title) => {
+    const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`,
+      { headers: { 'User-Agent': 'ADEZ-XMD' }, signal: AbortSignal.timeout(20000) });
+    return res.ok ? res.json() : null;
+  };
+  let data = await get(topic);
+  if (!data?.extract) {
+    const search = await (await fetch(
+      `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(topic)}&format=json`,
+      { headers: { 'User-Agent': 'ADEZ-XMD' }, signal: AbortSignal.timeout(20000) })).json().catch(() => null);
+    const title = search?.query?.search?.[0]?.title;
+    if (title) data = await get(title);
+  }
+  if (!data?.extract) throw new Error(`no info found for ${topic}`);
+  return `📚 *${data.title}*\n${data.extract.slice(0, 900)}`;
 };
 export default [
   cmd('ping2', 'Developer', 'Website ping timing', async ({ query, reply }) => {

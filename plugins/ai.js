@@ -15,6 +15,7 @@ const promptCmd = (name, description, makePrompt, named) => cmd(name, descriptio
 async function quotedBuffer(sock, msg) {
   const ctx = msg.message?.extendedTextMessage?.contextInfo;
   if (!ctx?.quotedMessage) return null;
+  if (!ctx.quotedMessage.imageMessage && !ctx.quotedMessage.videoMessage && !ctx.quotedMessage.audioMessage && !ctx.quotedMessage.stickerMessage && !ctx.quotedMessage.documentMessage) return { buffer: null, quoted: ctx.quotedMessage };
   const buffer = await downloadMediaMessage(
     { key: { remoteJid: msg.key.remoteJid, id: ctx.stanzaId, participant: ctx.participant }, message: ctx.quotedMessage },
     'buffer', {}, { reuploadRequest: sock.updateMediaMessage });
@@ -31,9 +32,18 @@ export default [
   cmd('imagine', 'AI image (Pollinations free)', async (ctx) => {
     if (!ctx.query) return ctx.reply('❌ Usage: .imagine [description]');
     await ctx.reply('⏳ Generating image...');
-    const image = await fetchPublic(
-      `https://image.pollinations.ai/prompt/${encodeURIComponent(ctx.query)}?width=768&height=768&seed=${Math.floor(Math.random()*99999)}`,
-      { timeout: 120000 }, 15 * 1024 * 1024);
+    const seed = Math.floor(Math.random() * 99999);
+    let image = null; let lastErr = null;
+    for (const url of [
+      `https://image.pollinations.ai/prompt/${encodeURIComponent(ctx.query)}?width=768&height=768&seed=${seed}&model=turbo&nologo=true&referrer=adez-xmd`,
+      `https://gen.pollinations.ai/image/${encodeURIComponent(ctx.query)}?width=768&height=768&seed=${seed}&model=flux`,
+      `https://image.pollinations.ai/prompt/${encodeURIComponent(ctx.query)}?width=768&height=768&seed=${seed}`,
+    ]) {
+      image = await fetchPublic(url, { timeout: 90000 }, 15 * 1024 * 1024).catch((e) => { lastErr = e; return null; });
+      if (image?.type.startsWith('image/')) break;
+      image = null;
+    }
+    if (!image) throw new Error(`image service unavailable (${lastErr?.message || 'no image'}); try again later`);
     if (!image.type.startsWith('image/')) throw new Error('image service returned no image');
     await ctx.sock.sendMessage(ctx.jid, { image: image.buffer, caption: `🎨 ${ctx.query}` }, { quoted: ctx.msg });
   }),

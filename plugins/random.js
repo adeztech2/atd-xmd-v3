@@ -5,7 +5,7 @@ const cmd = (name, description, execute) => ({
   async execute(ctx) { try { await execute(ctx); } catch (e) { await ctx.reply(`❌ ${name} failed: ${e.message}`); } },
 });
 async function getJson(url) {
-  const res = await fetch(url, { headers: { 'User-Agent': 'ADEZ-XMD', Accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
+  const res = await fetch(url, { headers: { 'User-Agent': 'ADEZ-XMD', Accept: 'application/vnd.api+json, application/json' }, signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`API ${res.status}`);
   return res.json();
 }
@@ -59,15 +59,22 @@ export default [
     await sendImageUrl(ctx, data.url, '🦆 Duck');
   }),
   cmd('panda', 'Random panda picture', async (ctx) => {
-    await sendImageUrl(ctx, 'https://some-random-api.com/img/panda', '🐼 Panda');
+    const data = await getJson('https://some-random-api.com/animal/panda');
+    if (!data.image) throw new Error('service returned no image');
+    await sendImageUrl(ctx, data.image, `🐼 Panda${data.fact ? `\n${data.fact}` : ''}`);
   }),
   cmd('apod', 'NASA astronomy picture of the day', async (ctx) => {
     const key = process.env.NASA_API_KEY || 'DEMO_KEY';
-    const data = await getJson(`https://api.nasa.gov/planetary/apod?api_key=${key}`);
-    if (data.media_type === 'image' && data.url) {
+    const data = await getJson(`https://api.nasa.gov/planetary/apod?api_key=${key}`).catch(() => null);
+    if (data?.url && data.media_type === 'image') {
       return sendImageUrl(ctx, data.url, `🔭 *${data.title}*\n${(data.explanation || '').slice(0, 500)}`);
     }
-    await ctx.reply(`🔭 *${data.title}*\n${(data.explanation || '').slice(0, 800)}\n${data.url || ''}`);
+    // DEMO_KEY rate-limited: NASA image library fallback (free, no key).
+    const topic = ['nebula', 'galaxy', 'earth from space', 'mars', 'aurora'][Math.floor(Math.random() * 5)];
+    const search = await getJson(`https://images-api.nasa.gov/search?q=${encodeURIComponent(topic)}&media_type=image&page_size=5`);
+    const item = (search.collection?.items || []).find((i) => i.links?.[0]?.href);
+    if (!item) throw new Error('NASA image service unavailable right now');
+    await sendImageUrl(ctx, item.links[0].href, `🔭 *${item.data?.[0]?.title || 'NASA'}*\n${(item.data?.[0]?.description || '').slice(0, 400)}`);
   }),
   cmd('pokemon', 'Random Pokemon (.pokemon pikachu)', async (ctx) => {
     const id = ctx.query.trim().toLowerCase() || Math.floor(Math.random() * 1025) + 1;
@@ -88,11 +95,11 @@ export default [
     await reply(`🌸 "${quote}"\n- ${character || 'Unknown'} (${anime || 'Anime'})`);
   }),
   cmd('character', 'Random anime character', async ({ reply }) => {
-    const page = Math.floor(Math.random() * 50) + 1;
-    const data = await getJson(`https://api.jikan.moe/v4/top/characters?page=${page}`);
-    const character = pick(data.data || []);
+    const offset = Math.floor(Math.random() * 200);
+    const data = await getJson(`https://kitsu.io/api/edge/characters?page[limit]=5&page[offset]=${offset}`);
+    const character = pick(data.data || [])?.attributes;
     if (!character) throw new Error('character API returned nothing');
-    await reply(`🎭 *${character.name}*\nFavorites: ${character.favorites?.toLocaleString() || '-'}\n${(character.about || '').replace(/\s+/g, ' ').slice(0, 500)}`);
+    await reply(`🎭 *${character.canonicalName || character.name}*\nFavorites: ${character.favoritesCount?.toLocaleString() || '-'}\n${(character.description || '').replace(/\s+/g, ' ').slice(0, 500)}`);
   }),
   cmd('randomname', 'Random name', async ({ reply }) => {
     await reply(`🎲 Random name: *${pick(NAMES)} ${pick(NAMES)}*`);

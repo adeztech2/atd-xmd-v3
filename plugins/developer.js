@@ -82,7 +82,7 @@ export default [
   }),
   cmd('htmlpreview', 'Screenshot of replied HTML (sandboxed)', async (ctx) => {
     const quoted = ctx.msg.message?.extendedTextMessage?.contextInfo?.quotedMessage;
-    const html = quoted?.conversation || quoted?.extendedTextMessage?.text || ctx.query;
+    const html = (ctx.query?.includes('<') ? ctx.query : null) || quoted?.conversation || quoted?.extendedTextMessage?.text || ctx.query;
     if (!html || !html.includes('<')) return ctx.reply('❌ Reply to HTML code with .htmlpreview');
     await ctx.reply('⏳ Rendering...');
     const image = await screenshotHtml(html);

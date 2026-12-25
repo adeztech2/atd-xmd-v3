@@ -51,7 +51,7 @@ const msg = (text, participant) => ({
   message: { conversation: text },
 });
 await handle(msg('.ping', '254700000003@s.whatsapp.net'));
-assert(sent.at(-1).content.text.includes('Pong'));
+assert(sent.at(-1).content.text.toLowerCase().includes('pong'));
 await handle(msg('.kick @254700000002', '254700000004@s.whatsapp.net'));
 assert(sent.at(-1).content.text.includes('admins only'));
 console.log('✅ handler permissions + .ping');
@@ -82,7 +82,7 @@ await handle({
   key: { remoteJid: '254700000006@s.whatsapp.net', fromMe: false },
   message: { templateButtonReplyMessage: { selectedId: '.ping', selectedDisplayText: '🏓 Ping' } },
 });
-assert(sent.at(-1).content.text.includes('Pong'));
+assert(sent.at(-1).content.text.toLowerCase().includes('pong'));
 console.log('✅ button tap runs .ping');
 
 // Numbered fallback in DM: "2" -> .alive
@@ -91,7 +91,7 @@ await handle({
   key: { remoteJid: '254700000007@s.whatsapp.net', fromMe: false },
   message: { conversation: '2' },
 });
-assert((sent.at(-1).content.text || sent.at(-1).content.caption).includes('online'));
+assert((sent.at(-1).content.text || sent.at(-1).content.caption).toLowerCase().includes('online'));
 console.log('✅ numbered fallback 2 -> .alive');
 
 console.log('\nAll bot tests passed ✅');

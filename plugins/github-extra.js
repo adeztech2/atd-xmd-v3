@@ -85,7 +85,12 @@ export default [
     await reply(list(`📄 *${args[0]} gists*`, gists.map((g) => g.description || Object.keys(g.files)[0])));
   }),
   cmd('license', 'Repo license', async (ctx) => {
-    const data = await api(`repos/${repoArg(ctx)}/license`);
+    const repo = repoArg(ctx);
+    const data = await api(`repos/${repo}/license`).catch((e) => {
+      if (/404/.test(e.message)) return null;
+      throw e;
+    });
+    if (!data) return ctx.reply(`⚖️ *${repo}* has no license file on GitHub.`);
     await ctx.reply(`⚖️ License: *${data.license?.name || 'none'}* (${data.license?.spdx_id || '-'})`);
   }),
   cmd('trending', 'Trending repos today', async ({ reply }) => {

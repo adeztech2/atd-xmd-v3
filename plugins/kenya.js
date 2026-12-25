@@ -88,9 +88,17 @@ export default [
   cmd('kes', 'Convert to/from KES (.kes 100 USD)', async (ctx) => {
     const amount = num(ctx); const code = (ctx.args[1] || 'USD').toUpperCase();
     if (!amount) return ctx.reply('❌ Usage: .kes 100 USD');
-    const data = await (await fetch(`https://open.er-api.com/v6/latest/${code}`,
-      { signal: AbortSignal.timeout(20000) })).json();
-    const rate = data.rates?.KES;
+    let rate = null;
+    try {
+      const data = await (await fetch(`https://open.er-api.com/v6/latest/${code}`,
+        { signal: AbortSignal.timeout(20000) })).json();
+      rate = data.rates?.KES;
+    } catch { /* fallback below */ }
+    if (!rate) {
+      const data = await (await fetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${code.toLowerCase()}.json`,
+        { signal: AbortSignal.timeout(20000) })).json();
+      rate = data[code.toLowerCase()]?.kes;
+    }
     if (!rate) throw new Error(`unknown currency ${code}`);
     await ctx.reply(`💱 ${amount} ${code} = *${kes(amount * rate)}* (1 ${code} = ${rate.toFixed(2)} KES)`);
   }),

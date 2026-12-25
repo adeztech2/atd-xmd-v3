@@ -16,6 +16,7 @@ async function quotedMedia(sock, msg) {
   const ctx = msg.message?.extendedTextMessage?.contextInfo;
   const quoted = ctx?.quotedMessage;
   if (!quoted) return null;
+  if (!quoted.imageMessage && !quoted.videoMessage && !quoted.audioMessage && !quoted.stickerMessage && !quoted.documentMessage) return { buffer: null, quoted };
   const buffer = await downloadMediaMessage(
     { key: { remoteJid: msg.key.remoteJid, id: ctx.stanzaId, participant: ctx.participant }, message: quoted },
     'buffer', {}, { reuploadRequest: sock.updateMediaMessage });
