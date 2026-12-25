@@ -61,6 +61,9 @@ function liveSessionOnDisk(credsPath, incomingCreds) {
         if (!fs.existsSync(credsPath)) return false;
         const existing = JSON.parse(fs.readFileSync(credsPath, 'utf8'));
         if (!looksLikeCreds(existing) || !sameLinkedDevice(existing, incomingCreds)) return false;
+        // If on-disk keys are double-encoded (differ from repaired incoming), overwrite
+        const repaired = repairBuffers(incomingCreds);
+        if (JSON.stringify(existing.noiseKey) !== JSON.stringify(repaired.noiseKey)) return false;
         if (!_keptLiveSessionLogged) {
             _keptLiveSessionLogged = true;
             console.log('✅ Session already on disk — keeping existing keys (not overwriting from SESSION)');
