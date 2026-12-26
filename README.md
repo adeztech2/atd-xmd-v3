@@ -12,7 +12,7 @@
 
 <br/><br/>
 
-<a href="https://heroku.com/deploy?template=https://github.com/adeztech2/atd-xmd-v3">
+<a href="https://heroku.com/deploy?template=https://github.com/adeztech2/baileys">
   <img src="https://img.shields.io/badge/DEPLOY%20ON%20HEROKU-6762A6?style=for-the-badge&logo=heroku&logoColor=white" alt="Deploy on Heroku" height="48" />
 </a>
 
@@ -29,13 +29,13 @@
 ## 🚀 How to Deploy ADEZ XMD
 
 ### Step 1: Get your SESSION ID
-1. Open the pairing site: https://atd-pair.onrender.com
+1. Open a pairing site: https://adez-pair.vercel.app or https://atd-pair.onrender.com
 2. Enter your WhatsApp number with country code (e.g. `2547XXXXXXXX`)
 3. Tap **Get Pairing Code**, then on WhatsApp go to **Settings → Linked Devices → Link a Device → Link with phone number** and enter the code
 4. The bot sends your `SESSION_ID` to your own WhatsApp — copy it. Never share it with anyone.
 
 ### Step 2A: Deploy on Render (Docker)
-1. Go to [render.com](https://render.com) → **New → Web Service** → connect this repo `adeztech2/atd-xmd-v3`
+1. Go to [render.com](https://render.com) → **New → Web Service** → connect this repo `adeztech2/baileys`
 2. Runtime: **Docker** (the included `Dockerfile` uses Node 22)
 3. Add Environment Variables:
    - `SESSION` = your SESSION_ID from Step 1
