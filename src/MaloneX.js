@@ -844,7 +844,6 @@ export default async (client, m, chatUpdate, store) => {
                     text: String(textMsg ?? ''),
                     title: 'ADEZ XMD',
                     subtitle: '',
-                    footer: '👑 *ADEZ XMD*',
                     interactiveButtons: [{ name: 'inapp_signup', buttonParamsJson: '{}' }],
                     ...options
                 });
